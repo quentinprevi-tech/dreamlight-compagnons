@@ -57,5 +57,8 @@ export default defineConfig({
     env: { TZ: 'Europe/Brussels' },
     setupFiles: ['./src/test/setup.ts'],
     include: ['src/**/*.test.{ts,tsx}'],
+    // Les tests d'intégration rendent toute l'app et enchaînent des dizaines de clics : 5 s par défaut
+    // ne suffisent pas quand toute la suite tourne en parallèle (dépassements intermittents constatés le 2026-11-29).
+    testTimeout: 15_000,
   },
 })
