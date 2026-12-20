@@ -7,7 +7,7 @@ import { isRecipeId, RECIPE_TOTAL } from './identifiers'
  * - `known[id]` : date (ISO) à laquelle la recette a été marquée « connue ». La retirer puis la remettre
  *   (redécouverte) enregistre une nouvelle date.
  * - `favorites[id]` : date d'ajout aux favoris. Indépendant de « connue ».
- * Le catalogue (480 recettes) n'est jamais écrit ici : seuls les identifiants le sont.
+ * Le catalogue (517 recettes) n'est jamais écrit ici : seuls les identifiants le sont.
  */
 export const RECIPES_KEY = 'recipes'
 

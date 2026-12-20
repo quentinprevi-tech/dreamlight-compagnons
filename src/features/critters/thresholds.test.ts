@@ -13,7 +13,7 @@ describe('seuil de nourrissages : exact, « au moins » ou inconnu', () => {
     expect(thresholdKind(unknown)).toBe('unknown')
     expect(unknown).toBeUndefined() // jamais complété
     const kinds = CRITTER_VARIANTS.map((v) => thresholdKind(v.feedings))
-    expect([kinds.filter((k) => k === 'exact').length, kinds.filter((k) => k === 'at-least').length, kinds.filter((k) => k === 'unknown').length]).toEqual([37, 31, 22])
+    expect([kinds.filter((k) => k === 'exact').length, kinds.filter((k) => k === 'at-least').length, kinds.filter((k) => k === 'unknown').length]).toEqual([52, 31, 22])
   })
 
   it('une fraction « n/N » n’est affichée que pour un seuil exact', () => {

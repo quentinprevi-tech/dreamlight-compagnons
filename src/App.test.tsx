@@ -174,11 +174,17 @@ describe('Dreamlight Compagnons', () => {
   })
 
   it('un habitant pas encore sorti ne peut pas être débloqué', async () => {
-    const user = userEvent.setup()
-    render(<App />)
-    const dialog = await openCharacter(user, 'Lilo')
-    expect(within(dialog).getByRole('checkbox', { name: 'Débloqué dans ma partie' })).toBeDisabled()
-    expect(within(dialog).getByText('Pas encore sorti dans le jeu.')).toBeInTheDocument()
+    vi.useFakeTimers({ toFake: ['Date'] }) // Lilo sort le 09/12/2026 : date figée avant
+    vi.setSystemTime(new Date('2026-12-01T12:00:00'))
+    try {
+      const user = userEvent.setup()
+      render(<App />)
+      const dialog = await openCharacter(user, 'Lilo')
+      expect(within(dialog).getByRole('checkbox', { name: 'Débloqué dans ma partie' })).toBeDisabled()
+      expect(within(dialog).getByText('Pas encore sorti dans le jeu.')).toBeInTheDocument()
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('met à jour la version des données au premier lancement', async () => {

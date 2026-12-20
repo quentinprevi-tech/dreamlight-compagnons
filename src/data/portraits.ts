@@ -84,6 +84,12 @@ const PATHS: Record<string, string> = {
   Eeyore: '4/49/Eeyore.png',
   Piglet: '5/52/Piglet.png',
   'Winnie the Pooh': '8/83/Winnie_the_Pooh.png',
+  // The Keepsake Sea : relevés le 06/12/2026
+  'Milo Thatch': '5/5c/Milo.png',
+  'Captain Jack Sparrow': '8/88/Captain_Jack_Sparrow.png',
+  Megara: '2/24/Megara.png',
+  'Captain Hook': '0/00/Captain_Hook.png',
+  Wendy: '2/2d/Wendy.png',
 }
 
 /** URL de la vignette 120 px du wiki, ou undefined si aucun portrait n'est connu. */

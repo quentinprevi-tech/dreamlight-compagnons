@@ -6,6 +6,7 @@ import { localDayKey, WEEKDAYS_FR } from '../tasks/recurrence'
 import { availabilityAt, formatWindows, windowsOn } from './availability'
 import { BIOME_BY_ID, CONDITION_TEXT, CRITTERS_SOURCE, CRITTERS_VERIFIED_AT, type CritterVariant } from './data'
 import { biomeName, NAME_KIND_LABEL, speciesName, variantName } from './display'
+import { FOOD_VERIFIED_AT, foodOf, foodText } from './food'
 import { gatherOf, GATHER_BY_ID, GATHERING_VERIFIED_AT } from './gathering'
 import { GatheringSources } from './GatheringSources'
 import { COMPANION_LEVEL_MAX, COMPANION_LEVEL_MIN, formatCompanionLevel } from './levels'
@@ -39,6 +40,7 @@ const KIND_STYLE = { exact: 'bg-emerald-100 text-emerald-800', 'at-least': 'bg-a
 /** Détail d'une variante : noms, lieu, horaire, nourrissages, obtenu. */
 export function CritterSheet({ variant, progress, level, names, now, onFeed, onUnfeed, onObtained, onSetFeedings, onSetLevel, onRename, onClose }: Props) {
   const gather = gatherOf(variant)
+  const food = foodOf(variant)
   const name = variantName(variant, names)
   const species = speciesName(variant.species)
   const biome = BIOME_BY_ID[variant.biome]
@@ -96,15 +98,37 @@ export function CritterSheet({ variant, progress, level, names, now, onFeed, onU
             <span className="block text-xs text-plum-500">
               {gather ? (
                 <>
-                  Donnée provisoire, d’après des guides de jeu relevés le {dayText(GATHERING_VERIFIED_AT)} (<GatheringSources />), à confirmer avec le wiki. Libellé français non vérifié en jeu.
+                  D’après la fiche du wiki relevée le {dayText(GATHERING_VERIFIED_AT)}, recoupée avec des guides (<GatheringSources />). Libellé français indicatif, non vérifié en jeu.
                 </>
               ) : (
-                'Non documentée ou contradictoire dans les guides consultés (espèce non couverte, variante de quête ou sources en désaccord) : rien n’est supposé.'
+                'Non documentée : rien n’est supposé.'
               )}
             </span>
           </dd>
         </div>
       </dl>
+
+      <section className="mt-4 rounded-2xl bg-emerald-50 p-3 text-sm text-plum-800" aria-label="Nourriture" data-testid="critter-food">
+        <h3 className="font-semibold text-plum-800">🍽️ Nourriture</h3>
+        {food ? (
+          <>
+            <p className="mt-1">
+              <span className="font-semibold">Préférée : </span>
+              {food.favorite.map(foodText).join(', ')}
+            </p>
+            <p>
+              <span className="font-semibold">Appréciée : </span>
+              {food.liked.map(foodText).join(', ')}
+            </p>
+            <p className="mt-1 text-xs text-plum-500">
+              Tout autre aliment est refusé. D’après la fiche du wiki relevée le {dayText(FOOD_VERIFIED_AT)} ; noms d’ingrédients d’après des guides français, non vérifiés en jeu.
+              {food.favorite.some((f) => f.fr) && ` (${food.favorite.map((f) => f.en).join(', ')})`}
+            </p>
+          </>
+        ) : (
+          <p className="mt-1 text-xs text-plum-500">Non documentée : rien n’est supposé.</p>
+        )}
+      </section>
 
       {!obtained && (
         <section className="mt-4" aria-label="Aujourd’hui">

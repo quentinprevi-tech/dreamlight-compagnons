@@ -4,6 +4,8 @@ import { CURRENT_SCHEMA, MIGRATION_KEY, schemaOf, snapshotKey } from './migratio
 import { NAMES_KEY, sanitizeNames } from './names'
 import { CRITTER_LEVELS_KEY, sanitizeCritterLevels } from '../features/critters/levels'
 import { CRITTERS_KEY, sanitizeCritters } from '../features/critters/model'
+import { ADVENTURE_KEY, sanitizeAdventure } from '../features/adventure/model'
+import { MEMORIES_KEY, sanitizeMemories } from '../features/memories/model'
 import { RECIPES_KEY, sanitizeRecipes } from '../features/recipes/model'
 import { sanitizeTales, TALES_KEY } from '../features/tales/model'
 import { sanitizeTasks, TASKS_KEY } from '../features/tasks/model'
@@ -98,6 +100,11 @@ function recipesSize(raw: unknown): number {
   return isPlainObject(raw) ? objectCount(raw.known) + objectCount(raw.favorites) : 0
 }
 
+/** Taille du suivi des souvenirs : obtenus + commencés. */
+function memoriesSize(raw: unknown): number {
+  return isPlainObject(raw) ? objectCount(raw.done) + objectCount(raw.shards) : 0
+}
+
 /** Taille des tâches : réglages, tâches personnalisées, occurrences cochées ou retirées, reportées. */
 function tasksSize(raw: unknown): number {
   if (!isPlainObject(raw)) return 0
@@ -175,6 +182,25 @@ export const DATA_SECTIONS: DataSection<Record<string, unknown>>[] = [
     count: recipesSize,
     size: recipesSize,
     unit: ['élément', 'éléments'],
+  },
+  {
+    id: 'memories',
+    key: MEMORIES_KEY,
+    label: 'Souvenirs (obtenus et fragments)',
+    version: 1,
+    sanitize: sanitizeMemories as unknown as (raw: unknown) => Record<string, unknown>,
+    count: memoriesSize,
+    size: memoriesSize,
+    unit: ['élément', 'éléments'],
+  },
+  {
+    id: 'adventure',
+    key: ADVENTURE_KEY,
+    label: 'Compagnons d’aventure',
+    version: 1,
+    sanitize: sanitizeAdventure as unknown as (raw: unknown) => Record<string, unknown>,
+    count: objectCount,
+    unit: ['compagnon', 'compagnons'],
   },
   {
     id: 'names',

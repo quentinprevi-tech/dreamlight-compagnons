@@ -35,7 +35,7 @@ function run(steps: [CritterOp, string][], start: CrittersData = emptyCritters()
   return steps.reduce((d, [op, at]) => applyCritterOp(d, op, bxl(at)), start)
 }
 
-const ALL_EXTENSIONS = { eternity: true, storybook: true, wishblossom: true, honeyglow: true }
+const ALL_EXTENSIONS = { eternity: true, storybook: true, wishblossom: true, honeyglow: true, keepsake: true }
 
 /**
  * Toutes les variantes obtenues sauf celles indiquées, toutes les extensions possédées :
@@ -47,10 +47,10 @@ function allObtainedExcept(keep: string[]): CrittersData {
   return data
 }
 
-describe('données : 90 variantes extraites du wiki', () => {
-  it('90 variantes, identifiants uniques, adresses du wiki cohérentes', () => {
-    expect(CRITTER_VARIANTS).toHaveLength(90)
-    expect(new Set(CRITTER_VARIANTS.map((v) => v.id)).size).toBe(90)
+describe('données : 105 variantes extraites du wiki', () => {
+  it('105 variantes, identifiants uniques, adresses du wiki cohérentes', () => {
+    expect(CRITTER_VARIANTS).toHaveLength(105)
+    expect(new Set(CRITTER_VARIANTS.map((v) => v.id)).size).toBe(105)
     for (const v of CRITTER_VARIANTS) expect(v.wikiUrl).toBe(WIKI_PAGE(v.nameEn))
   })
 
@@ -69,12 +69,21 @@ describe('données : 90 variantes extraites du wiki', () => {
 
   it('répartition par extension, d’après les notes du wiki', () => {
     const count = (c: string) => CRITTER_VARIANTS.filter((v) => v.collection === c).length
-    expect([count('base'), count('eternity'), count('storybook'), count('wishblossom'), count('honeyglow')]).toEqual([41, 18, 14, 13, 4])
-    expect(CRITTER_DLC).toEqual(['eternity', 'storybook', 'wishblossom', 'honeyglow'])
+    expect([count('base'), count('eternity'), count('storybook'), count('wishblossom'), count('honeyglow'), count('keepsake')]).toEqual([41, 18, 14, 13, 4, 15])
+    expect(CRITTER_DLC).toEqual(['eternity', 'storybook', 'wishblossom', 'honeyglow', 'keepsake'])
   })
 
-  it('Keepsake Sea : aucune créature ajoutée d’après les annonces', () => {
-    expect(CRITTER_VARIANTS.filter((v) => v.collection === 'keepsake' || v.collection === 'free-upcoming')).toEqual([])
+  it('The Keepsake Sea : 3 espèces × 5 variantes, une île chacune ; rien d’après une mise à jour non sortie', () => {
+    const keepsake = CRITTER_VARIANTS.filter((v) => v.collection === 'keepsake')
+    expect(keepsake).toHaveLength(15)
+    const bySpecies = (s: string) => keepsake.filter((v) => v.species === s).map((v) => v.biome)
+    expect(bySpecies('toucan')).toEqual(Array(5).fill('shipwreck-shores'))
+    expect(bySpecies('meringuin')).toEqual(Array(5).fill('candy-cove'))
+    expect(bySpecies('axolotl')).toEqual(Array(5).fill('kingdom-of-oublie'))
+    // Fiche du wiki : « must be fed 1 times » (exact), tous les jours de minuit à midi
+    expect(CRITTER_BY_ID['sun-toucan']).toMatchObject({ nameFr: 'Toucan ensoleillé', area: 'Infernal Fortress', feedings: { min: 1, exact: true } })
+    expect(CRITTER_BY_ID['onyx-axolotl'].feedings).toEqual({ min: 3, exact: true })
+    expect(CRITTER_VARIANTS.filter((v) => v.collection === 'free-upcoming')).toEqual([])
   })
 
   it('horaires : 7 jours, créneaux valides ; l’Oie dorée a deux créneaux par jour', () => {
@@ -89,7 +98,7 @@ describe('données : 90 variantes extraites du wiki', () => {
 
   it('noms français : seulement ceux du wiki, sans traduction déduite', () => {
     const withFr = CRITTER_VARIANTS.filter((v) => v.nameFr)
-    expect(withFr).toHaveLength(54)
+    expect(withFr).toHaveLength(69) // 54 + les 15 de The Keepsake Sea
     expect(CRITTER_VARIANTS.filter((v) => !v.nameFr)).toHaveLength(36)
     expect(CRITTER_BY_ID['calico-rabbit'].nameFr).toBe('Lapin calico')
     expect(CRITTER_BY_ID['red-sunbird'].nameFr).toBeUndefined()
@@ -119,7 +128,8 @@ describe('données : 90 variantes extraites du wiki', () => {
     const exact = CRITTER_VARIANTS.filter((v) => v.feedings?.exact)
     const atLeast = CRITTER_VARIANTS.filter((v) => v.feedings && !v.feedings.exact)
     const unknown = CRITTER_VARIANTS.filter((v) => !v.feedings)
-    expect([exact.length, atLeast.length, unknown.length]).toEqual([37, 31, 22])
+    // + The Keepsake Sea (06/12/2026) : « 1 » ×5, « 2 » ×5, « 3 » ×5
+    expect([exact.length, atLeast.length, unknown.length]).toEqual([52, 31, 22])
   })
 
   it('contradiction et conditions du wiki : horaire à confirmer, météo, quête', () => {
@@ -310,10 +320,10 @@ describe('mes extensions : choisies par la joueuse, jamais supposées', () => {
 
   it('configuration initiale : choix des extensions, « tout sélectionner », jeu de base seul', () => {
     let d = applyCritterOp(emptyCritters(), { type: 'set-extensions', owned: { eternity: true, honeyglow: true } }, NOON)
-    expect(d).toMatchObject({ configured: true, owned: { eternity: true, storybook: false, wishblossom: false, honeyglow: true } })
+    expect(d).toMatchObject({ configured: true, owned: { eternity: true, storybook: false, wishblossom: false, honeyglow: true, keepsake: false } })
     expect(obtainedStats(d).total).toBe(41 + 18 + 4)
     d = applyCritterOp(d, { type: 'set-extensions', owned: ALL_EXTENSIONS }, NOON)
-    expect(obtainedStats(d).total).toBe(90)
+    expect(obtainedStats(d).total).toBe(105)
     // Jeu de base seul : un choix valide, qui vaut configuration faite
     d = applyCritterOp(d, { type: 'set-extensions', owned: {} }, NOON)
     expect(d).toMatchObject({ configured: true, owned: { eternity: false, storybook: false, wishblossom: false, honeyglow: false } })
@@ -416,7 +426,7 @@ describe('compteur du jour « Animaux à nourrir X/Y »', () => {
     const baseOnly = CRITTER_DLC.reduce((d, c) => applyCritterOp(d, { type: 'owned', collection: c, value: false }, bxl(NOON)), base)
     expect(ids(summarizeToday(baseOnly, bxl(NOON)).toFeed)).toEqual(['classic-squirrel'])
     expect(obtainedStats(baseOnly)).toEqual({ obtained: 41 - 1, total: 41 })
-    expect(baseOnly.owned).toEqual({ eternity: false, storybook: false, wishblossom: false, honeyglow: false })
+    expect(baseOnly.owned).toEqual({ eternity: false, storybook: false, wishblossom: false, honeyglow: false, keepsake: false })
   })
 
   it('les variantes sans horaire connu ou sous condition ne comptent jamais, même nourries', () => {

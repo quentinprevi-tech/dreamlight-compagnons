@@ -122,6 +122,15 @@ describe('Puzzles et anigamis', () => {
     const shadowy = screen.getByTestId('anigami-shadowy-bird')
     expect(shadowy).toHaveTextContent('Shadowy Bird Snippet') // aucun nom français connu : nom anglais
     expect(within(shadowy).getByText('À confirmer')).toBeInTheDocument()
+    // « Où le trouver » : zone en français d'après les guides + nom anglais du wiki, conseils, image, lieu précis non documenté
+    const info = screen.getByTestId('anigami-info-blue-demon')
+    expect(info).toHaveTextContent('Capturable au filet royal')
+    expect(info).toHaveTextContent('Plaines ardentes (The Fiery Plains), Forteresse tombée (The Fallen Fortress)')
+    expect(info).toHaveTextContent('plusieurs coups')
+    expect(info).toHaveTextContent('Lieu précis dans la zone : non documenté')
+    expect(screen.getByTestId('anigami-info-rainbow-bird')).toHaveTextContent('Objet de quête')
+    expect(screen.getByTestId('anigami-info-shadowy-frog')).toHaveTextContent('Everafter') // pas de nom français : reste en anglais
+    expect(screen.getByTestId('anigami-blue-bird').querySelector('img')).toHaveAttribute('src', expect.stringContaining('/images/thumb/c/c9/Blue_Bird_Snippet.png/120px-Blue_Bird_Snippet.png'))
   })
 
   it('valider un puzzle : récapitulatif précis, confirmation, déduction, annulation proposée', async () => {

@@ -39,8 +39,8 @@ export const COLLECTIONS: Collection[] = [
   { id: 'storybook', label: 'Le Vallon des contes', description: 'Extension « The Storybook Vale ».', paid: true },
   { id: 'wishblossom', label: 'Montagnes Wishblossom', description: 'Extension « Wishblossom Ranch ».', paid: true },
   { id: 'honeyglow', label: 'Bois Honeyglow', description: 'Pack d’aventure « Honeyglow Woods ».', paid: true },
-  { id: 'keepsake', label: 'Keepsake Sea (annoncée)', description: 'Extension annoncée pour le 18/11/2026.', paid: true },
-  { id: 'free-upcoming', label: 'Mise à jour gratuite (annoncée)', description: 'Mise à jour « ʻOhana Holidays » annoncée pour le 09/12/2026.', paid: false },
+  { id: 'keepsake', label: 'The Keepsake Sea', description: 'Extension « The Keepsake Sea », sortie le 18/11/2026 (nom français à confirmer).', paid: true },
+  { id: 'free-upcoming', label: 'Mise à jour gratuite « ʻOhana Holidays »', description: 'Mise à jour gratuite sortie le 09/12/2026 (Lilo).', paid: false }, // id historique conservé : il est enregistré dans les données
 ]
 
 export interface Character {

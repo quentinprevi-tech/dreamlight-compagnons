@@ -152,6 +152,7 @@ export function RecipesScreen({ recipes, companions }: { recipes: RecipesState; 
               { id: 'storybook', label: COLLECTION_LABEL.storybook },
               { id: 'wishblossom', label: COLLECTION_LABEL.wishblossom },
               { id: 'honeyglow', label: COLLECTION_LABEL.honeyglow },
+              { id: 'keepsake', label: COLLECTION_LABEL.keepsake },
             ],
             filters.origin,
             (v) => set('origin', v),
@@ -255,7 +256,7 @@ export function RecipesScreen({ recipes, companions }: { recipes: RecipesState; 
             </button>
           )}
           <p className="mt-6 px-1 pb-2 text-center text-xs text-plum-200/70">
-            Catalogue : Dreamlight Valley Wiki (480 recettes), figé le {new Date(`${catalog.verified}T12:00:00`).toLocaleDateString('fr-FR')}. Noms français relevés dans des guides (Gamosaurus, Gameblog), non vérifiés en jeu ; deux guides ne valent pas deux vérifications. Un nom anglais est « À confirmer ». « dès X » : minimum publié par le wiki (« or more »), pas une valeur exacte.
+            Catalogue : Dreamlight Valley Wiki (517 recettes ; les 37 de The Keepsake Sea relevées le {new Date(`${catalog.verified}T12:00:00`).toLocaleDateString('fr-FR')}, les 480 autres le 09/11/2026), sans nom français pour celles de The Keepsake Sea. Noms français relevés dans des guides (Gamosaurus, Gameblog), non vérifiés en jeu ; deux guides ne valent pas deux vérifications. Un nom anglais est « À confirmer ». « dès X » : minimum publié par le wiki (« or more »), pas une valeur exacte.
           </p>
         </>
       )}

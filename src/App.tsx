@@ -7,6 +7,9 @@ import { Sky } from './components/Sky'
 import { VillagerTabs } from './components/VillagerTabs'
 import { CollectionScreen } from './features/collection/CollectionScreen'
 import { CrittersScreen } from './features/critters/CrittersScreen'
+import { AdventureScreen, useAdventure } from './features/adventure/AdventureScreen'
+import { MemoriesScreen } from './features/memories/MemoriesScreen'
+import { useMemories } from './features/memories/useMemories'
 import { RecipesScreen } from './features/recipes/RecipesScreen'
 import { useRecipes } from './features/recipes/useRecipes'
 import { TalesScreen } from './features/tales/TalesScreen'
@@ -26,7 +29,7 @@ import { ScramblecoinScreen } from './screens/ScramblecoinScreen'
 const TABS: { route: Route; label: string; icon: string; match: Route['name'][] }[] = [
   { route: { name: 'today' }, label: 'Aujourd’hui', icon: '✨', match: ['today', 'tasks-settings'] },
   { route: { name: 'characters' }, label: 'Habitants', icon: '🏰', match: VILLAGER_ROUTES },
-  { route: { name: 'collection' }, label: 'Collection', icon: '🐾', match: ['collection', 'critters', 'tales', 'recipes'] },
+  { route: { name: 'collection' }, label: 'Collection', icon: '🐾', match: ['collection', 'critters', 'tales', 'recipes', 'memories', 'adventure'] },
   { route: { name: 'about' }, label: 'Infos', icon: '📜', match: ['about'] },
 ]
 
@@ -37,9 +40,11 @@ export default function App() {
   const critters = useCritters()
   const tales = useTales()
   const recipes = useRecipes()
-  const ready = companions.ready && tasks.ready && critters.ready && tales.ready && recipes.ready
+  const memories = useMemories()
+  const adventure = useAdventure()
+  const ready = companions.ready && tasks.ready && critters.ready && tales.ready && recipes.ready && memories.ready && adventure.ready
   // Toute erreur de chargement bloque l'app (habitants, tâches ou animaux).
-  const loadError = companions.loadError ?? tasks.failure ?? critters.failure ?? tales.failure ?? recipes.failure
+  const loadError = companions.loadError ?? tasks.failure ?? critters.failure ?? tales.failure ?? recipes.failure ?? memories.failure ?? adventure.failure
   const [openId, setOpenId] = useState<string | null>(null)
   const closeSheet = useCallback(() => setOpenId(null), [])
   const open = openId ? CHARACTERS_BY_ID[openId] : undefined
@@ -56,11 +61,15 @@ export default function App() {
         ) : route.name === 'today' ? (
           <TodayScreen tasks={tasks} critters={critters} />
         ) : route.name === 'collection' ? (
-          <CollectionScreen critters={critters} tales={tales} recipes={recipes} />
+          <CollectionScreen critters={critters} tales={tales} recipes={recipes} memories={memories} />
         ) : route.name === 'tales' ? (
           <TalesScreen tales={tales} companions={companions} />
         ) : route.name === 'recipes' ? (
           <RecipesScreen recipes={recipes} companions={companions} />
+        ) : route.name === 'memories' ? (
+          <MemoriesScreen memories={memories} />
+        ) : route.name === 'adventure' ? (
+          <AdventureScreen adventure={adventure} />
         ) : route.name === 'critters' ? (
           <CrittersScreen critters={critters} companions={companions} now={tasks.now} view={route.view} />
         ) : route.name === 'tasks-settings' ? (
@@ -79,6 +88,8 @@ export default function App() {
               critters.reload()
               tales.reload()
               recipes.reload()
+              memories.reload()
+              adventure.reload()
             }}
           />
         ) : (

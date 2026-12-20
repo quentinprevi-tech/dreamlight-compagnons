@@ -55,6 +55,7 @@ export const COLLECTION_LABEL: Record<Collection, string> = {
   storybook: 'Storybook Vale',
   wishblossom: 'Wishblossom Ranch',
   honeyglow: 'Honeyglow Woods',
+  keepsake: 'The Keepsake Sea',
 }
 
 export const stars = (n: number) => '★'.repeat(n)

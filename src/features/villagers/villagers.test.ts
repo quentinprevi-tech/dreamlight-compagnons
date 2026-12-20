@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { applyRestore, createBackup, parseBackupText, planRestore } from '../../lib/backup'
 import { commit, readEntries, resetStoreForTests } from '../../lib/db'
 import { CURRENT_SCHEMA, runMigrations, SCHEMA_KEY, snapshotKey } from '../../lib/migrations'
@@ -68,7 +68,13 @@ describe('stockage atomique', () => {
     await expect(updateVillager('elsa', { friendship: 2.5 })).rejects.toThrow()
     await expect(updateVillager('inconnu', { unlocked: true })).rejects.toThrow()
     await expect(updateVillager('constructor', { unlocked: true })).rejects.toThrow()
-    await expect(updateVillager('lilo', { unlocked: true })).rejects.toThrow('pas encore sorti')
+    vi.useFakeTimers({ toFake: ['Date'] }) // Lilo sort le 09/12/2026 : date figée avant
+    vi.setSystemTime(new Date('2026-12-01T12:00:00'))
+    try {
+      await expect(updateVillager('lilo', { unlocked: true })).rejects.toThrow('pas encore sorti')
+    } finally {
+      vi.useRealTimers()
+    }
     expect(await loadVillagers()).toEqual({})
   })
 

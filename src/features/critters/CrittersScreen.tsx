@@ -12,7 +12,8 @@ import { localDayKey } from '../tasks/recurrence'
 import { availabilityAt } from './availability'
 import { CRITTER_DLC, CRITTER_VARIANTS, BIOMES, CRITTERS_SOURCE, CRITTERS_VERIFIED_AT, type CritterVariant } from './data'
 import { biomeName, NAME_KIND_LABEL, speciesName, variantName } from './display'
-import { GATHER_TYPES, GATHERING_VERIFIED_AT } from './gathering'
+import { foodSearchText } from './food'
+import { gatherOf, GATHER_TYPES, GATHERING_VERIFIED_AT } from './gathering'
 import { GatheringSources } from './GatheringSources'
 import { matchesGather, sortVariantsByName, type CritterSortKey, type GatherFilter } from './list'
 import { isOwned, obtainedStats, summarizeToday, type VariantToday } from './model'
@@ -32,7 +33,8 @@ const DEFAULT_SORT: SortState<CritterSortKey> = { key: 'biome', direction: 'asc'
 const GATHER_CHIPS: { id: GatherFilter; label: string }[] = [
   { id: 'all', label: 'Toutes' },
   ...GATHER_TYPES.map((g) => ({ id: g.id as GatherFilter, label: `${g.emoji} ${g.label}` })),
-  { id: 'unknown', label: '❔ Non renseignée' },
+  // Proposé seulement s'il reste des variantes sans capacité connue (aucune selon le wiki au 06/12/2026).
+  ...(CRITTER_VARIANTS.some((v) => gatherOf(v) === undefined) ? [{ id: 'unknown' as GatherFilter, label: '❔ Non renseignée' }] : []),
 ]
 
 interface Props {
@@ -57,6 +59,8 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
   const mode: Mode = view === 'today' ? 'today' : filter
 
   const stats = obtainedStats(data)
+  // Extensions apparues après la configuration de la joueuse : jamais supposées possédées, seulement signalées.
+  const newExtensions = CRITTER_DLC.filter((c) => data.owned[c] === undefined)
   const today = useMemo(() => summarizeToday(data, now), [data, now])
   const day = localDayKey(now)
   const q = normalize(query)
@@ -64,7 +68,7 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
   const matches = (v: CritterVariant) => {
     if (!matchesGather(v, gather)) return false
     if (!q) return true
-    const text = [v.nameEn, v.nameFr, names[nameKey('critter', v.id)], speciesName(v.species).text, v.area].filter(Boolean).join(' ')
+    const text = [v.nameEn, v.nameFr, names[nameKey('critter', v.id)], speciesName(v.species).text, v.area, foodSearchText(v)].filter(Boolean).join(' ')
     return normalize(text).includes(q)
   }
 
@@ -185,7 +189,7 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Rechercher un animal…"
+          placeholder="Rechercher un animal ou un aliment…"
           aria-label="Rechercher un animal"
           className="mt-2 w-full rounded-2xl border-0 bg-white px-4 py-3 text-base text-plum-900 shadow-sm ring-1 ring-gold-300/40 outline-none placeholder:text-plum-300 focus:ring-2 focus:ring-gold-400"
         />
@@ -198,7 +202,7 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
           <FilterChips label="Filtrer par capacité de collecte" chips={GATHER_CHIPS} value={gather} onChange={setGather} />
           {gather !== 'all' && (
             <p className="mt-1 px-1 text-xs text-plum-200/80" data-testid="gather-note">
-              Donnée provisoire : capacités relevées dans des guides de jeu le {new Date(`${GATHERING_VERIFIED_AT}T12:00:00`).toLocaleDateString('fr-FR')} (<GatheringSources />), à confirmer avec le wiki.
+              D’après les fiches du wiki relevées le {new Date(`${GATHERING_VERIFIED_AT}T12:00:00`).toLocaleDateString('fr-FR')}, recoupées avec des guides (<GatheringSources />). Libellés français indicatifs.
               {gather === 'unknown' && ' « Non renseignée » : espèce non couverte, variante de quête ou sources en désaccord.'}
             </p>
           )}
@@ -245,8 +249,13 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
             </p>
           </div>
 
+          {data.configured && newExtensions.length > 0 && (
+            <p className="mt-3 rounded-2xl bg-gold-200/80 p-3 text-sm text-plum-900" data-testid="new-extensions">
+              Nouveau : {newExtensions.map((c) => COLLECTIONS.find((x) => x.id === c)?.label).join(', ')} ajoute des animaux. Coche-la dans « Mes extensions » si tu la possèdes (sinon, décoche-la pour masquer ce message).
+            </p>
+          )}
           {data.configured && (
-          <details className="glass mt-3 rounded-3xl p-3">
+          <details className="glass mt-3 rounded-3xl p-3" open={newExtensions.length > 0 || undefined}>
             <summary className="cursor-pointer text-sm font-semibold text-plum-900">
               Mes extensions ({CRITTER_DLC.filter((c) => isOwned(data, c)).length}/{CRITTER_DLC.length})
             </summary>
@@ -334,7 +343,7 @@ export function CrittersScreen({ critters, companions, now, view }: Props) {
         <a href={CRITTERS_SOURCE} target="_blank" rel="noreferrer" className="underline">
           Critters
         </a>
-        ). Keepsake Sea : à vérifier après la sortie.
+        ) ; The Keepsake Sea, nourriture et collecte : fiches du wiki relevées le 06/12/2026.
       </p>
 
       {open && !renaming && (

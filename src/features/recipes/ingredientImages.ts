@@ -1,10 +1,11 @@
 // Fichier GÉNÉRÉ par scripts/resolve-ingredient-images.mjs — ne pas modifier à la main.
 // Vignettes des ingrédients : images du Dreamlight Valley Wiki (communautaire, non commercial), adresses relevées
-// et vérifiées une à une le 2026-11-11 (fiche trouvée, nom du fichier = nom de l'ingrédient, HTTP 200 de type image).
+// et vérifiées une à une le 2026-11-11 (fiche trouvée, nom du fichier = nom de l'ingrédient, HTTP 200 de type image) ;
+// les 19 ingrédients de The Keepsake Sea ont été ajoutés le 2026-12-20 avec les mêmes contrôles (nom du fichier, HTTP 200 de type image).
 // Les images restent hébergées sur le wiki : elles ne sont PAS copiées dans ce projet.
 // Valeur : chemin sous https://dreamlightvalleywiki.com/images/ (vignette de 120 px, ou image d'origine quand elle est plus petite).
 // Les droits des visuels appartiennent à Disney et Gameloft.
-export const INGREDIENT_IMAGES_VERIFIED = '2026-11-11'
+export const INGREDIENT_IMAGES_VERIFIED = '2026-12-20'
 
 export const INGREDIENT_IMAGE_PATHS: Readonly<Record<string, string>> = {
   "herring": "thumb/f/f1/Herring.png/120px-Herring.png",
@@ -205,4 +206,23 @@ export const INGREDIENT_IMAGE_PATHS: Readonly<Record<string, string>> = {
   "catfish": "thumb/9/99/Catfish.png/120px-Catfish.png",
   "pike": "thumb/3/31/Pike.png/120px-Pike.png",
   "festive-squid": "thumb/f/fa/Festive_Squid.png/120px-Festive_Squid.png",
+  "anchovy": "thumb/7/79/Anchovy.png/120px-Anchovy.png",
+  "mini-kraken": "thumb/a/ae/Mini-Kraken.png/120px-Mini-Kraken.png",
+  "igloo-crab": "thumb/c/c0/Igloo_Crab.png/120px-Igloo_Crab.png",
+  "jellyfish": "thumb/2/22/Jellyfish.png/120px-Jellyfish.png",
+  "mango-wrasse": "thumb/5/53/Mango_Wrasse.png/120px-Mango_Wrasse.png",
+  "unicorn-fish": "thumb/f/f8/Unicorn_Fish.png/120px-Unicorn_Fish.png",
+  "luminous-hibiscus": "thumb/9/9e/Luminous_Hibiscus.png/120px-Luminous_Hibiscus.png",
+  "lychee": "thumb/2/2f/Lychee.png/120px-Lychee.png",
+  "dreamlight-avocado": "thumb/d/d0/Dreamlight_Avocado.png/120px-Dreamlight_Avocado.png",
+  "sweet-heart-of-palm": "thumb/0/0d/Sweet_Heart_of_Palm.png/120px-Sweet_Heart_of_Palm.png",
+  "electric-eel-kelp": "thumb/4/4b/Electric_Eel_Kelp.png/120px-Electric_Eel_Kelp.png",
+  "sherbet-cane-straw": "thumb/0/0d/Sherbet_Cane_Straw.png/120px-Sherbet_Cane_Straw.png",
+  "candy-corn": "thumb/e/ee/Candy_Corn.png/120px-Candy_Corn.png",
+  "mapleberry": "thumb/a/a3/Mapleberry.png/120px-Mapleberry.png",
+  "gummy-bean": "thumb/d/da/Gummy_Bean.png/120px-Gummy_Bean.png",
+  "pomegranate": "thumb/1/1b/Pomegranate.png/120px-Pomegranate.png",
+  "mermaid-gourd": "thumb/6/62/Mermaid_Gourd.png/120px-Mermaid_Gourd.png",
+  "twilight-taro": "thumb/9/98/Twilight_Taro.png/120px-Twilight_Taro.png",
+  "magical-ivy": "thumb/7/76/Magical_Ivy.png/120px-Magical_Ivy.png",
 }

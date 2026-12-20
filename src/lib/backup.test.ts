@@ -67,6 +67,8 @@ describe('export', () => {
       critterLevels: { v: 1, data: {} },
       tales: { v: 1, data: { counts: {}, puzzles: {}, log: [] } },
       recipes: { v: 1, data: { known: {}, favorites: {} } },
+      memories: { v: 1, data: { done: {}, shards: {} } },
+      adventure: { v: 1, data: {} },
       names: { v: 1, data: {} },
       photos: null,
     })
@@ -135,6 +137,8 @@ describe('compatibilité avec la première version', () => {
       ['critterLevels', 'keep'],
       ['tales', 'keep'],
       ['recipes', 'keep'],
+      ['memories', 'keep'],
+      ['adventure', 'keep'],
       ['names', 'keep'],
       ['photos', 'keep'],
     ])

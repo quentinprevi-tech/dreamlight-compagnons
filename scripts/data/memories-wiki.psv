@@ -1,0 +1,329 @@
+A|WALL-E|WALL-E|digging:blue;gardening:green;fishing:pink;cooking:red;thorns:yellow
+A|Moana|Moana|fishing:blue;digging:green;gardening:pink;flowers:red;thorns:yellow
+A|Ratatouille|Ratatouille|cooking:blue;fishing:green;gardening:pink;critters:red;flowers:yellow
+A|Brave|Brave|snippets:blue;gardening:green;fishing:pink;cooking:red;thorns:yellow;critters:blue
+A|Tim Burton's The Nightmare Before Christmas|Nightmare Before Christmas|gardening:yellow;critters:green;fishing:pink;mining:red;cooking:blue
+A|Encanto|Encanto|critters:green;gardening:yellow;cooking:blue;mining:red;fishing:pink
+A|Lilo & Stitch|Lilo & Stitch|fishing:pink;critters:green;gardening:yellow;cooking:blue;mining:red
+A|Aladdin|Aladdin|mining:yellow;fishing:red;critters:pink;cooking:green;gardening:blue
+A|Beauty and the Beast|Beauty and the Beast|critters:blue;cooking:green;gardening:pink;thorns:red;flowers:yellow
+A|Hercules|Hercules|snippets:blue;mining:green;digging:pink;thorns:red;gardening:yellow;fishing:green;mining:;gardening:;critters:;cooking:;thorns:
+A|Sleeping Beauty|Sleeping Beauty|snippets:blue;thorns:green;critters:pink;mining:red;digging:yellow;fishing:pink;gardening:red
+A|The Princess and the Frog|The Princess and the Frog|mining:red;fishing:pink;critters:green;gardening:yellow;cooking:blue
+A|Wreck-It Ralph|Wreck-It Ralph|thorns:blue;critters:green;digging:pink;flowers:red;gardening:yellow
+A|Cinderella|Cinderella|fishing:blue;mining:green;critters:pink;flowers:red;cooking:yellow
+A|The Lion King|The Lion King|gardening:blue;cooking:green;thorns:pink;flowers:red;critters:yellow
+A|The Little Mermaid|The Little Mermaid|fishing:blue;digging:green;cooking:pink;thorns:red;gardening:yellow;critters:;cooking:;thorns:;digging:;fishing:
+A|Frozen|Frozen|mining:blue;fishing:green;flowers:pink;critters:red;gardening:yellow
+A|Tangled|Tangled|gardening:blue;flowers:green;cooking:pink;thorns:red;critters:yellow;snippets:blue;cooking:green;thorns:pink?TODO;critters:red;mining:yellow;digging:yellow
+A|Monsters, Inc.|Monsters, Inc.|critters:blue;gardening:green;mining:pink;cooking:red;fishing:yellow
+A|Toy Story|Toy Story|mining:blue;thorns:green;flowers:pink;gardening:red;thorns:yellow
+A|Mickey & Friends|Mickey & Friends|fishing:blue;flowers:green;mining:pink;critters:red;cooking:yellow
+A|The Sword in the Stone|The Sword in the Stone|cooking:blue;thorns:green;fishing:pink;mining:red;critters:yellow
+A|Snow White|Snow White|cooking:green;critters:pink;mining:yellow;gardening:blue;fishing:red
+A|Mulan|Mulan|thorns:yellow;mining:red;gardening:blue;cooking:green;critters:pink
+A|One Hundred and One Dalmatians|One Hundred and One Dalmatians|thorns:yellow;cooking:green;digging:pink;fishing:red;critters:blue
+A|Peter Pan|Peter Pan|digging:pink;gardening:blue;cooking:green;fishing:red;mining:yellow;digging:;fishing:;mining:;gardening:;critters:
+A|Winnie the Pooh|Winnie the Pooh|thorns:yellow;mining:green;digging:pink;gardening:blue;critters:red
+A|Finding Nemo|Finding Nemo|cooking:;thorns:;digging:;fishing:;mining:
+A|Atlantis|Atlantis|mining:;thorns:;digging:;fishing:;gardening:
+F|Old Ruler's Lost Diaries|1|base|Old Ruler Diary 1|In Merlin's House
+F|Old Ruler's Lost Diaries|2|base|Old Ruler Diary 3|Peaceful Meadow
+F|Old Ruler's Lost Diaries|3|base|Old Ruler Diary 2|Dazzle Beach
+F|Old Ruler's Lost Diaries|4|base|Old Ruler Diary 4|Forgotten Lands
+F|Old Ruler's Lost Diaries|5|base|Old Ruler Diary 2|Frosted Heights
+F|Old Ruler's Lost Diaries|6|base|Old Ruler Diary 4|Sunlit Plateau
+F|Old Ruler's Lost Diaries|7|base|Old Ruler Diary 1|Forest of Valor
+F|Old Ruler's Lost Diaries|8|base|Old Ruler Diary 3|Plaza
+F|Old Ruler's Lost Diaries|9|base|Old Ruler Diary 5|Dazzle Beach
+F|Old Ruler's Lost Diaries|10|base|Old Ruler Diary 5|In Goofy's House
+F|Old Ruler's Lost Diaries|11|base|Old Ruler Diary 5|Behind Scrooge's Store
+F|Old Ruler's Lost Diaries|12|base|Old Ruler Diary 5|In Maui's House
+F|Old Ruler's Lost Diaries|13|base|Old Ruler Diary 3|In the Ice Cavern
+F|Old Ruler's Lost Diaries|14|base|Old Ruler Diary 4|In the Elephant Graveyard
+F|Old Ruler's Lost Diaries|15|base|Old Ruler Diary 4|Peaceful Meadow
+F|Old Ruler's Lost Diaries|16|base|Old Ruler Diary 2|In Chez Remy
+F|Old Ruler's Lost Diaries|17|base|Old Ruler Diary 2|In Minnie's House
+F|Old Ruler's Lost Diaries|18|base|Old Ruler Diary 2|In Mickey's House
+F|Old Ruler's Lost Diaries|19|base|Old Ruler Diary 3|Inside the Mystical Cave
+F|Old Ruler's Lost Diaries|20|base|Old Ruler Diary 4|In WALL-E's Truck
+F|Old Ruler's Lost Diaries|21|base|Old Ruler Diary 2|In Rapunzel's Tower on floor in front of bookshelf
+F|Old Ruler's Lost Diaries|23|base|Old Ruler Diary 3|Inside Merlin's House
+F|Old Ruler's Lost Diaries|24|base|Old Ruler Diary 1|Sunlit Plateau
+F|Old Ruler's Lost Diaries|25|base|Old Ruler Diary 1|In Minnie's House
+F|Old Ruler's Lost Diaries|26|base|Old Ruler Diary 1|In the S.S. Daisy
+F|Old Ruler's Lost Diaries|27|base|Old Ruler Diary 1|{Peaceful Meadow}
+F|Old Ruler's Lost Diaries|28|base|Old Ruler Diary 2|Inside the Mysterious Cave
+F|Old Ruler's Lost Diaries|29|base|Old Ruler Diary 3|Forest of Valor
+F|Old Ruler's Lost Diaries|30|base|Old Ruler Diary 5|In Arendelle Castle
+F|Old Ruler's Lost Diaries|31|base|Old Ruler Diary 1|Glade of Trust
+F|Old Ruler's Lost Diaries|32|base|Old Ruler Diary 6|Frosted Heights
+F|Old Ruler's Lost Diaries|33|base|Old Ruler Diary 6|Forest of Valor
+F|Old Ruler's Lost Diaries|34|base|Old Ruler Diary 6|Forgotten Lands
+F|Old Ruler's Lost Diaries|35|base|Old Ruler Diary 6|Sunlit Plateau
+F|Old Ruler's Lost Diaries|36|base|Old Ruler Diary 6|« Lost in the Dark Grove ».
+F|Old Ruler's Lost Diaries|37|base|Old Ruler Diary 6|Dazzle Beach
+F|Old Ruler's Lost Diaries|38|base|Old Ruler Diary 3|« The Illumination »
+F|Old Ruler's Lost Diaries|39|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|40|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|41|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|42|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|43|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|44|base|Old Ruler Diary 6|« The Great Blizzard »
+F|Old Ruler's Lost Diaries|45|base|Old Ruler Diary 6|« The Dark Castle »
+F|Old Ruler's Lost Diaries|46|base|Old Ruler Diary 6|« The Dark Castle »
+F|Old Ruler's Lost Diaries|47|base|Old Ruler Diary 6|« The Dark Castle »
+F|Old Ruler's Lost Diaries|48|base|Old Ruler Diary 6|« The Dark Castle »
+F|Old Ruler's Lost Diaries|49|base|Old Ruler Diary 3|« The Chronicles of the Ancients »
+F|Old Ruler's Lost Diaries|50|eternity|Old Ruler Diary 3|Scrap of paper on ground beside Player's House in Ancient's Landing
+F|Old Ruler's Lost Diaries|51|eternity|Old Ruler Diary 2|Scrap of paper on ground beside the dock in Ancient's Landing
+F|Old Ruler's Lost Diaries|52|eternity|Old Ruler Diary 5|Scrap of paper on the balcony, at the top of the stairs in Ancient's Landing
+F|Old Ruler's Lost Diaries|53|eternity|Old Ruler Diary 4|Scrap of paper beside hologram station in Ancient's Landing
+F|Old Ruler's Lost Diaries|54|eternity|Old Ruler Diary 1|Scrap of paper behind where EVE is guarding the Royal Hourglass in Ancient's Landing
+F|Old Ruler's Lost Diaries|55|eternity|Old Ruler Diary 5|Scrap of paper in the main courtyard in Ancient's Landing, to the right beside a large tree.
+F|Old Ruler's Lost Diaries|56|eternity|Old Ruler Diary 4|Scrap of paper beside stone wall in Ancient's Landing beside EVE's Ship
+F|Old Ruler's Lost Diaries|57|eternity|Old Ruler Diary 1|Scrap of paper inside the room behind the waterfall, past small copper rocks in Ancient's Landing
+F|Old Ruler's Lost Diaries|58|eternity|Old Ruler Diary 2|Scrap of paper beside the Nesting Pear Bush in the southernmost area of Ancient's Landing
+F|Old Ruler's Lost Diaries|59|base|Old Ruler Diary 6|« Curious About Critters »
+F|Old Ruler's Lost Diaries|60|base|Old Ruler Diary 6|« Curious About Critters »
+F|Old Ruler's Lost Diaries|61|base|Old Ruler Diary 6|« Curious About Critters »
+F|Old Ruler's Lost Diaries|62|base|Old Ruler Diary 2|« Critters and Compassion »
+F|Cruella's Journals|1|wishblossom|Cruella's Journals|The Stables
+F|Cruella's Journals|2|wishblossom|Cruella's Journals|TBA
+F|Cruella's Journals|3|wishblossom|Cruella's Journals|TBA
+F|Cruella's Journals|4|wishblossom|Cruella's Journals|TBA
+F|TripleDent Gum Wrappers|1|base|TripleDent Gum Wrappers|In Long Term Memory, down first passage behind a rack.
+F|TripleDent Gum Wrappers|2|base|TripleDent Gum Wrappers|In Long Term Memory, down passage to the left after passing through the first doorway.
+F|TripleDent Gum Wrappers|3|base|TripleDent Gum Wrappers|In Long Term Memory, next to where Sadness is first encountered in back area.
+F|TripleDent Gum Wrappers|4|base|TripleDent Gum Wrappers|In Long Term Memory, just to the left after exiting the elevator.
+F|TripleDent Gum Wrappers|5|base|TripleDent Gum Wrappers|In new Long Term Memory passage after the earthquake, behind rocks after opening the door to the right down the hallway.
+F|TripleDent Gum Wrappers|6|base|TripleDent Gum Wrappers|In new Long Term Memory passage after the earthquake, inside door at end of hall to the right, after adding button back to console.
+F|TripleDent Gum Wrappers|7|base|TripleDent Gum Wrappers|In new Long Term Memory passage after the earthquake, after opening doorway at the end of left hallway.
+F|TripleDent Gum Wrappers|8|base|TripleDent Gum Wrappers|Behind the pink couch beside the realm entrance.
+F|TripleDent Gum Wrappers|9|base|TripleDent Gum Wrappers|On ground beside the crafting station.
+F|TripleDent Gum Wrappers|10|base|TripleDent Gum Wrappers|In Dream Productions space, immediately to the right.
+F|Agrabah Marketplace Diaries|1|base|Agrabah Marketplace Diary|Inside main gate, just to the right.
+F|Agrabah Marketplace Diaries|2|base|Agrabah Marketplace Diary|In hallway between South Market and Central Market.
+F|Agrabah Marketplace Diaries|3|base|Agrabah Marketplace Diary|Far side of Central Market, under wooden ramp.
+F|Agrabah Marketplace Diaries|4|base|Agrabah Marketplace Diary|Beside stall next to Ancient Vault door in Central Market.
+F|Agrabah Marketplace Diaries|5|base|Agrabah Marketplace Diary|Alleyway on far side of Central Market.
+F|Agrabah Marketplace Diaries|6|base|Agrabah Marketplace Diary|Top of staircase in Central Market
+F|Agrabah Marketplace Diaries|7|base|Agrabah Marketplace Diary|Beside quicksand pool, outside of town.
+F|Agrabah Marketplace Diaries|8|base|Agrabah Marketplace Diary|Top of staircase in Artisans' District.
+F|Agrabah Marketplace Diaries|9|base|Agrabah Marketplace Diary|Beside staircase, next to crafting station in South Market.
+F|Agrabah Marketplace Diaries|10|base|Agrabah Marketplace Diary|Outside main gate, just to the right.
+F|Monsters, Inc. Sticky Notes|1|base|Monsters, Inc. Sticky Note|Attached to a clipboard on the wall, just to the right of the entrance into the realm.
+F|Monsters, Inc. Sticky Notes|2|base|Monsters, Inc. Sticky Note|Attached to the wall, just to the left after entering the reception desk area.
+F|Monsters, Inc. Sticky Notes|3|base|Monsters, Inc. Sticky Note|Found in the back of the cubicle closest to the front of the Laugh Floor, attached to a piece of wall.
+F|Monsters, Inc. Sticky Notes|4|base|Monsters, Inc. Sticky Note|Found on a bookshelf in the second cubicle from the back on the Laugh Floor.
+F|Monsters, Inc. Sticky Notes|5|base|Monsters, Inc. Sticky Note|Found on the third desk from the front on the Laugh Floor.
+F|Monsters, Inc. Sticky Notes|6|base|Monsters, Inc. Sticky Note|Found on the second desk from the front on the Laugh Floor.
+F|Monsters, Inc. Sticky Notes|7|base|Monsters, Inc. Sticky Note|Attached to a file cabinet, just to the left after entering the reception desk area.
+F|Monsters, Inc. Sticky Notes|8|base|Monsters, Inc. Sticky Note|Attached to a file cabinet, just to the right after entering the reception desk area.
+F|Monsters, Inc. Sticky Notes|9|base|Monsters, Inc. Sticky Note|Attached to the TV in the back right corner of the Laugh floor.
+F|Monsters, Inc. Sticky Notes|10|base|Monsters, Inc. Sticky Note|Attached to the door in Bay F5, which can be summoned using a Repaired Keycard.
+F|Aurora's Journals|1|storybook|Aurora's Journals|In the west wing of the Library of Lore.
+F|Aurora's Journals|2|storybook|Aurora's Journals|In Maleficent's Vault during « An Old-Fashioned Heist »This Memory is encountered during a quest, rather than appearing as a paper on the ground.
+F|Aurora's Journals|3|storybook|Aurora's Journals|In Maleficent's Vault during « An Old-Fashioned Heist »
+F|Aurora's Journals|4|storybook|Aurora's Journals|West entrance to The Elysian Fields in Mythopia.
+F|Aurora's Journals|5|storybook|Aurora's Journals|North-west entrance to The Elysian Fields in Mythopia.
+F|Aurora's Journals|6|storybook|Aurora's Journals|TBA
+F|Aurora's Journals|7|storybook|Aurora's Journals|North-east entrance to the The Elysian Fields in Mythopia.
+F|Aurora's Journals|8|storybook|Aurora's Journals|South entrance to The Fiery Plains in Mythopia.
+F|Aurora's Journals|9|storybook|Aurora's Journals|Beside the riverbank next to the north entrance to The Fiery Plains in Mythopia.
+F|Aurora's Journals|10|storybook|Aurora's Journals|North entrance to The Fiery Plains in Mythopia.
+F|Aurora's Journals|11|storybook|Aurora's Journals|East entrance to The Fiery Plains in Mythopia.
+F|Aurora's Journals|12|storybook|Aurora's Journals|Foot of the stairs at west entrance to The Statue's Shadow in Mythopia.
+F|Aurora's Journals|13|storybook|Aurora's Journals|South of stairway leading to the Mythic Trial in The Statue's Shadow in Mythopia.
+F|Aurora's Journals|14|storybook|Aurora's Journals|South entrance to The Statue's Shadow in Mythopia.
+F|Aurora's Journals|15|storybook|Aurora's Journals|North entrance to The Statue's Shadow in Mythopia.
+F|Aurora's Journals|16|storybook|Aurora's Journals|West of south entrance in Mount Olympus in Mythopia.
+F|Aurora's Journals|17|storybook|Aurora's Journals|North-west coast of river in Mount Olympus in Mythopia.
+F|Aurora's Journals|18|storybook|Aurora's Journals|East entrance to Mount Olympus in Mythopia.
+F|Aurora's Journals|19|storybook|Aurora's Journals|Front of ramp leading to the peak of Mount Olympus in Mythopia.
+F|Aurora's Journals|20|storybook|Aurora's Journals|North-east entrance to The Wild Woods in Everafter.
+F|Aurora's Journals|21|storybook|Aurora's Journals|North-west entrance to The Wild Woods in Everafter.
+F|Aurora's Journals|22|storybook|Aurora's Journals|North side of bridge in the center of The Wild Woods in Everafter.
+F|Aurora's Journals|23|storybook|Aurora's Journals|Behind a sofa in the east wing of The Library of Lore.
+F|Aurora's Journals|24|storybook|Aurora's Journals|South-east entrance to The Wild Woods in Everafter.
+F|Aurora's Journals|25|storybook|Aurora's Journals|Beside Wishing Well in Teapot Falls in Everafter.
+F|Aurora's Journals|26|storybook|Aurora's Journals|West entrance to Teapot Falls in Everafter.
+F|Aurora's Journals|27|storybook|Aurora's Journals|South entrance to Teapot Falls in Everafter.
+F|Aurora's Journals|28|storybook|Aurora's Journals|North entrance in Teapot Falls in Everafter.
+F|Aurora's Journals|29|storybook|Aurora's Journals|Before bridge to Fairy Tale Trial in Teapot Falls in Everafter.
+F|Aurora's Journals|30|storybook|Aurora's Journals|South entrance to The Fallen Fortress in Everafter.
+F|Aurora's Journals|31|storybook|Aurora's Journals|North entrance to The Fallen Fortress in Everafter.
+F|Aurora's Journals|32|storybook|Aurora's Journals|East entrance to The Fallen Fortress in Everafter.
+F|Aurora's Journals|33|storybook|Aurora's Journals|Before bridge to the castle in The Fallen Fortress in Everafter.
+F|Aurora's Journals|34|storybook|Aurora's Journals|Inside the castle outside the Fairy Tale Trial in The Fallen Fortress in Everafter.
+F|Aurora's Journals|35|storybook|Aurora's Journals|West entrance to The Beanstalk Marshes in Everafter.
+F|Aurora's Journals|36|storybook|Aurora's Journals|South entrance to The Beanstalk Marshes in Everafter.
+F|Aurora's Journals|37|storybook|Aurora's Journals|Beside Wishing Well in The Beanstalk Marshes in Everafter.
+F|Aurora's Journals|38|storybook|Aurora's Journals|East bridge entrance to The Beanstalk Marshes in Everafter.
+F|Aurora's Journals|39|storybook|Aurora's Journals|Before bridge to Maleficent's castle in The Beanstalk Marshes in Everafter.
+F|Aurora's Journals|40|storybook|Aurora's Journals|East wing of the Library of Lore.
+F|Aurora's Journals|41|storybook|Aurora's Journals|West wing of the Library of Lore.
+F|Aurora's Journals|42|storybook|Aurora's Journals|TBA
+F|Aurora's Journals|43|storybook|Aurora's Journals|In the Secret Room under the bridge in The Bind.
+F|Aurora's Journals|44|storybook|Aurora's Journals|Along the western path from the Airship dock in The Bind.
+F|Aurora's Journals|45|storybook|Aurora's Journals|In front of west bridge staircase in The Bind.
+F|Aurora's Journals|46|storybook|Aurora's Journals|In the southeast coast area of The Bind.
+F|Aurora's Journals|47|storybook|Aurora's Journals|Outside the Player's House in The Bind.
+F|Aurora's Journals|48|storybook|Aurora's Journals|Northern edge of fountain water in the The Elysian Fields in Mythopia during « The Missing Princess ».
+F|Aurora's Journals|49|storybook|Aurora's Journals|North river side in The Beanstalk Marshes in Everafter during « The Missing Princess ».
+F|Aurora's Journals|50|storybook|Aurora's Journals|Beside the waterfall on the south-west side of The Bind during « The Missing Princess ».
+F|Gaston's Journal|1|eternity|Gaston's Journal|Entrance to The Plains area in the Glittering Dunes from Ancient's Landing bridge.
+F|Gaston's Journal|2|eternity|Gaston's Journal|In the passage to the north-west area of The Plains area in the Glittering Dunes.
+F|Gaston's Journal|3|eternity|Gaston's Journal|In front of Gaston's Stall in The Wastes area in the Glittering Dunes.
+F|Gaston's Journal|4|eternity|Gaston's Journal|Beside wooden crates in Gaston's Camp in the The Plains area in the Glittering Dunes.
+F|Gaston's Journal|5|eternity|Gaston's Journal|In front of Gaston's House in The Wastes area in the Glittering Dunes.
+F|Gaston's Journal|6|eternity|Gaston's Journal|Beside the ramp up in the center of The Borderlands area in the Glittering Dunes - just beside the quick sand waterfall.
+F|Gaston's Journal|7|eternity|Gaston's Journal|In The Borderlands area in the Glittering Dunes, just beside the bottom of the ramp up to the palace.
+F|Gaston's Journal|8|eternity|Gaston's Journal|Beside the quick sand in The Plains area in the Glittering Dunes - just beside where Gaston is first encountered.
+F|Gaston's Journal|9|eternity|Gaston's Journal|Beside a tree in the south-east area of The Borderlands area in the Glittering Dunes.
+F|Gaston's Journal|10|eternity|Gaston's Journal|In the tunnel below The Borderlands area in the Glittering Dunes. Requires breaking Large Glass Stalagmites to access.
+F|Gaston's Journal|11|eternity|Gaston's Journal|In the lower canyon passage below The Wastes in the Glittering Dunes. Requires breaking Glass Stalagmites to access.
+F|Gaston's Journal|12|eternity|Gaston's Journal|Beside the cooking fire in Gaston's Camp in The Plains area in the Glittering Dunes.
+F|Gaston's Journal|13|eternity|Gaston's Journal|Above the pool, just after climbing the stairs to The Oasis area in the Glittering Dunes.
+F|Gaston's Journal|14|eternity|Gaston's Journal|Beside the pool in The Oasis area in the Glittering Dunes.
+F|Gaston's Journal|15|eternity|Gaston's Journal|Inside Gaston's House, on the right after entering.
+F|Gaston's Journal|16|eternity|Gaston's Journal|In the room behind the waterfall above the pool in The Oasis area in the Glittering Dunes. Requires breaking Large Glass Stalagmites to access.
+F|Gaston's Journal|17|eternity|Gaston's Journal|In the north-east of The Borderlands area in the Glittering Dunes, just south of the passage to the Wild Tangle.
+F|Rapunzel's Lyrics|1|eternity|Rapunzel's Lyrics|Sparkling piece of paper immediately after entering The Grassslands area in the Wild Tangle from the restored bridge from Ancient's Landing.
+F|Rapunzel's Lyrics|2|eternity|Rapunzel's Lyrics|Sparkling paper on the ground just beside Goofy's Stall in The Grasslands area in the Wild Tangle.
+F|Rapunzel's Lyrics|3|eternity|Rapunzel's Lyrics|Sparkling piece of paper on the ground in the north-west of the center area of The Grasslands in the Wild Tangle, beside the river.
+F|Rapunzel's Lyrics|4|eternity|Rapunzel's Lyrics|Sparkling paper on ground in eastern-most area of The Grasslands area of the Wild Tangle, just west before crossing the vines over the river.
+F|Rapunzel's Lyrics|5|eternity|Rapunzel's Lyrics|Sparkling paper on the ground in the the south-western corner of The Promenade, next to the river. Requires removing Large Swirling Sands to access.
+F|Rapunzel's Lyrics|6|eternity|Rapunzel's Lyrics|Sparkling paper on the ground in the the south-east area of The Promenade, next to the river just beside the large boat rock.
+F|Rapunzel's Lyrics|7|eternity|Rapunzel's Lyrics|Sparkling paper on ground in The Promenade in the Wild Tangle, next to the passage to The Borderlands, just to the right of the ramp up to the palace.
+F|Rapunzel's Lyrics|8|eternity|Rapunzel's Lyrics|Sparkling paper on the ground north east of the boat rock, on the west side of The Grove area in the Wild Tangle.
+F|Rapunzel's Lyrics|9|eternity|Rapunzel's Lyrics|Sparkling paper on the ground beside the southern passage to The Lagoon from The Grove area in the Wild Tangle.
+F|Rapunzel's Lyrics|10|eternity|Rapunzel's Lyrics|Sparkling paper on the ground beside the pool in the south-east portion of The Grove area in the Wild Tangle.
+F|Rapunzel's Lyrics|11|eternity|Rapunzel's Lyrics|Sparkling paper on the ground in the north-east area of The Promenade in the Wild Tangle, just after entering the area on the left behind some bamboo and blocked by copper rocks.
+F|Rapunzel's Lyrics|12|eternity|Rapunzel's Lyrics|Sparkling paper on the ground in the south of The Lagoon in the Wild Tangle, just beside the southern waterfall, east of the entrance.
+F|Rapunzel's Lyrics|13|eternity|Rapunzel's Lyrics|Sparkling paper on the ground in the north of The Lagoon in the Wild Tangle, beside the northern-most shore of the pond.
+F|Rapunzel's Lyrics|14|eternity|Rapunzel's Lyrics|Sparkling paper on ground in Rapunzel's Tower, just beside her couch against the back wall.
+F|Rapunzel's Lyrics|15|eternity|Rapunzel's Lyrics|Sparkling paper on the ground just south of the western ramp into The Lagoon in the Wild Tangle, behind a group of four Small Swirling Sands.
+F|Rapunzel's Lyrics|16|eternity|Rapunzel's Lyrics|In the southeast corner of The Lagoon, on a floating isle accessed by wood vine ramps. Walk up the first two ramps, and the memory is next to the cooking fire.
+F|Rapunzel's Lyrics|17|eternity|Rapunzel's Lyrics|In the southeast corner of The Lagoon, at the top of a cliff accessed by wood vine ramps. Go all the way to the fourth level of the path passing the Large Evil Plants - the memory is under a large tree.
+F|Rapunzel's Lyrics|18|eternity|Rapunzel's Lyrics|Sparkling paper on ground in The Promenade in the Wild Tangle, next to the passage to The Borderlands, just to the left of the ramp up to the palace.
+F|Rapunzel's Lyrics|19|eternity|Rapunzel's Lyrics|Sparkling paper on ground in the north-east area of The Promenade in the Wild Tangle, next to a grove of bamboo.
+F|Rapunzel's Lyrics|20|eternity|Rapunzel's Lyrics|Behind the waterfall in the eastern area of The Grasslands where Rapunzel is first encountered.
+F|Rapunzel's Lyrics|21|eternity|Rapunzel's Lyrics|Sparkling paper on ground in the north-east area of The Promenade in the Wild Tangle, behind some bamboo near the water in the most eastern area.
+F|Jafar's Journal|1|eternity|Jafar's Journal|Just inside the entrance in the center of floor.
+F|Jafar's Journal|2|eternity|Jafar's Journal|In second area, just before the dark passage into the cave.
+F|Jafar's Journal|3|eternity|Jafar's Journal|Down passage just left after entering the cave, next to power cell slot.
+F|Jafar's Journal|4|eternity|Jafar's Journal|Cave of Wonders. In left room off the second chamber, near the back of the room near the mirror on the wall.
+F|Jafar's Journal|5|eternity|Jafar's Journal|In right room off the second chamber, near the back of the room near a power cell slot.
+F|Jafar's Journal|6|eternity|Jafar's Journal|In dark area at the end of the cave. beside the exit portal.
+F|Jafar's Journal|7|eternity|Jafar's Journal|To the left side of the second area, behind a large pile of treasure.
+F|Winnie the Pooh|6|honeyglow|Winnie the Pooh Memory|In Drowsybloom Acre, right beside the tree-portal into the area from a note on the ground.
+F|Winnie the Pooh|7|honeyglow|Winnie the Pooh Memory|In Drowsybloom Acre beside where the Player's House is initially placed.
+F|Winnie the Pooh|8|honeyglow|Winnie the Pooh Memory|In Drowsybloom Acre, near the wishing well under a tree.
+F|Winnie the Pooh|9|honeyglow|Winnie the Pooh Memory|In Drowsybloom Acre, up the path in the area where Pooh's Thoughtful Spot blueprint is.
+F|Winnie the Pooh|10|honeyglow|Winnie the Pooh Memory|In the Gloommeadow, beside the cooking fire which is near to the crafting station in the north east of the area.
+F|Winnie the Pooh|11|honeyglow|Winnie the Pooh Memory|In the Gloommeadow outside the entrance to the Everoak Tree, beside the sign.
+F|Winnie the Pooh|12|honeyglow|Winnie the Pooh Memory|In Braveheart Grove, beside the river, behind the Babbling Pond blueprint.
+F|Winnie the Pooh|13|honeyglow|Winnie the Pooh Memory|In Braveheart Grove, near the bridge to Nectar Apiary, beside the cliff.
+F|Winnie the Pooh|14|honeyglow|Winnie the Pooh Memory|In the Nectar Apiary, to the left immediately after entering the area from the bridge from Braveheart Grove.
+F|Winnie the Pooh|15|honeyglow|Winnie the Pooh Memory|In Nectar Apiary, in the small area up the path next to where the windmill blueprint is.
+S|Dreamlight Valley Memory 1|base|1|1.0|Welcome to Dreamlight Valley|Player's House|« Welcome to Dreamlight Valley » - Found from a Glowing Orb when removing Night Thorns inside the Player's House|Dreamlight Valley Memory 1
+S|Dreamlight Valley Memory 2|base|1|1.0|Mickey's Memories;Welcome to Dreamlight Valley|Mickey's House|« Welcome to Dreamlight Valley » - Found when removing Night Thorns inside Mickey's House|Dreamlight Valley Memory 2
+S|Dreamlight Valley Memory 3|base|1|1.0|The Secret Door|Magical Chest|« The Secret Door » - Found when opening Magical Chest from Inventory (given by Mickey Mouse)|Dreamlight Valley Memory 3
+S|Dreamlight Valley Memory 4|base|1|1.0|The Treasure Hunt|Memory of a Long-Lost Treasure||Dreamlight Valley Memory 4
+S|Dreamlight Valley Memory 5|base|1|1.0|The Broken Memory||« The Broken Memory » - Satisfy quest prerequisites. The memory required to begin the quest has a chance to appear randomly while doing any Activity; there is no specific area it drops from.|Dreamlight Valley Memory 5
+S|Dreamlight Valley Memory 6|base|1|1.0|A Friendly Exchange||« A Friendly Exchange » - Satisfy quest prerequisites. The memory required to begin the quest has a chance to appear randomly while doing any Activity; there is no specific area it drops from.|Dreamlight Valley Memory 6
+S|Dreamlight Valley Memory 7|base|1|1.2|The Astronomy Club||« The Astronomy Club » - Satisfy quest prerequisites. The memory required to begin the quest has a chance to appear randomly while doing any Activity; there is no specific area it drops from.|Dreamlight Valley Memory 7
+S|Dreamlight Valley Memory 8|base|4|1.0|The Remembering|||Dreamlight Valley Memory 8
+S|Dreamlight Valley Memory 10|base|1|1.0|How Far You'll Go|Given by Moana|« How Far You'll Go » - Given by Moana in the Moana Realm|Dreamlight Valley Memory 10
+S|Dreamlight Valley Memory 11|base|1|1.0|Remy's Recipe Book|Book Hint List|« Remy's Recipe Book » - Found by examining the Book Hint List given by Mickey Mouse|Dreamlight Valley Memory 11
+S|Dreamlight Valley Memory 12|base|4|1.0|XXXXXX||« XXXXXX » - Found by XXXXXX ; -->|Dreamlight Valley Memory 12
+S|Dreamlight Valley Memory 13|base|1|1.0|The Missing Prince|Dazzle Beach|« The Missing Prince » - Found on Dazzle Beach after placing the Prince Eric Statue|Dreamlight Valley Memory 13
+S|Dreamlight Valley Memory 14|base|1|1.0|The Treasure Hunt Part 2|Treasure Map (2)|« The Treasure Hunt Part 2 » - Found from Treasure Map given by Scrooge McDuck, after bringing to Merlin|Dreamlight Valley Memory 14
+S|Dreamlight Valley Memory 15|base|3|1.2|The Fragmented Past||Piece 1 - Found buried along the river in the Forest of Valor ; Piece 2 - Found in Scar's Cave ; Piece 3 - Found when inspecting Old Fishing Rod (fished from the Sunlit Plateau)|Dreamlight Valley Memory 15
+S|Dreamlight Valley Memory 16|base||1.2||||Dreamlight Valley Memory 16
+S|Dreamlight Valley Memory 17|base|1|1.3|A Place for Joy|Sunlit Plateau|« A Place for Joy » - Found on the Sunlit Plateau, on the Bridge, after delivering the Bouquet of Flowers to Scar|Dreamlight Valley Memory 17
+S|Dreamlight Valley Memory 18|base|1|1.3|A Festival of Friendship|Sunlit Plateau|« A Festival of Friendship » - Examining Torn Cloth during the first step of quest|Dreamlight Valley Memory 18
+S|Dreamlight Valley Memory 19|base||1.4|The Heart of a Lioness|Inside Pride Rock|« The Heart of a Lioness » - Interacting with the Lion's Paw Tablet on the wall inside Pride Rock|Dreamlight Valley Memory 19
+S|Dreamlight Valley Memory 20|base||1.5|Miracles Take Time;Forgotten Memories: Friendship;Forgotten Memories: Trust;Forgotten Memories: Nurturing||Memory Pedestal Pieces: ; Memory of Power (yellow orb, upper right corner piece) - « Miracles Take Time » ; Memory of Courage (purple orb, lower right corner piece) - « Miracles Take Time » ; Memory of Love (pink orb, lower left corner piece) - « Miracles Take Time » ; Memory of Friendship (green orb, upper left corner piece) - « Forgotten Memories: Friendship » ; Memory of Trust (blue orb, top mi|Dreamlight Valley Memory 20
+S|Dreamlight Valley Memory 21|base||1.6||Picking up candy from the floor inside Scar's Cave during « Boss Up »||Dreamlight Valley Memory 21
+S|Dreamlight Valley Memory 22|base|3|1.7|The Best Mystery Solver in Dreamlight Valley||Left third - Found when examining Page from the Journal (given by Belle) ; Top right third - Found when inspecting Fishing Hat (fished from the Glade of Trust) ; Bottom third - Found when examining the Notes from the Board in the Secret Room|Dreamlight Valley Memory 22
+S|Dreamlight Valley Memory 23|base||1.7|The Chronicles of the Ancients|On Ariel's island|« The Chronicles of the Ancients » - Found when examining the Scroll that fell from the Chest on the Ariel's island|Dreamlight Valley Memory 23
+S|Dreamlight Valley Memory 24|eternity||Expansion 1-1|Gaston the... Hero?|Inspecting Gaston's Repaired Compass|« Gaston the... Hero? » - Inspect Gaston's Repaired Compass after crafting.|Dreamlight Valley Memory 24
+S|Dreamlight Valley Memory 25|eternity||Expansion 1-1|The Flying Metal Nuisance|On floor in EVE's Ship|« The Flying Metal Nuisance » - Pickup a sparkling scrap of paper from the floor inside EVE's Ship, after removing piles of junk.|Dreamlight Valley Memory 25
+S|Dreamlight Valley Memory 26|eternity||Expansion 1-1||Inspecting Rapunzel's Tower Painting|Unlocked after inspecting Rapunzel's Tower Painting from Inventory.|Dreamlight Valley Memory 26
+S|Dreamlight Valley Memory 27|eternity||Expansion 1-1||Wild Tangle|On a note on the ground beside the Statue of Time on the floating island accessed by turning the Sundial in the Wild Tangle during the quest The Sundial.|Old Ruler Diary 3
+S|Dreamlight Valley Memory 28|eternity||Expansion 1-1||Inspecting Old Isle Map|Unlocked after inspecting Old Isle Map from Inventory.|Dreamlight Valley Memory 28
+S|Dreamlight Valley Memory 29|eternity||Expansion 1-2||On the ground, behind some rubble in the Ancient Ruins|Pick up a sparkling piece of paper on the ground, behind the pressure plate next to the music wall in the East Chamber of the Ancient Ruins. It requires clearing 2 pieces of rubble to access.|Dreamlight Valley Memory 29
+S|Dreamlight Valley Memory 31|eternity||Expansion 1-2||Inspecting EVE's Treasure Map|Unlocked after inspecting EVE's Treasure Map from Inventory.|Dreamlight Valley Memory 31
+S|Dreamlight Valley Memory 32|base||1.11|The M.U.S.H.U. Program|Inspecting Ink Blot Test|Unlocked after inspecting Ink Blot Test from Inventory.|Dreamlight Valley Memory 32
+S|Dreamlight Valley Memory 33|base|6|1.11||Moana Realm ; Ratatouille Realm ; WALL-E Realm ; during Memory Mania|Remove Riley's Birthday Cake, which yields pink Memory Shards and spawns regularly in Moana Realm, Ratatouille Realm, and WALL-E Realm during Memory Mania.|Dreamlight Valley Memory 33
+S|Dreamlight Valley Memory 34|base|6|1.11||Mickey's House ; Goofy's House ; Dreamlight Library ; during Memory Mania|Remove Hockey Equipment, which yields yellow Memory Shards and spawns regularly in Mickey's House, Goofy's House, and Merlin's House during Memory Mania.|Dreamlight Valley Memory 34
+S|Dreamlight Valley Memory 35|base|6|1.11||Dream Castle ; Scrooge's Store ; during Memory Mania|Remove Hockey Trophy, which yields blue Memory Shards and spawns regularly in the Dream Castle, and Scrooge's Store during Memory Mania.|Dreamlight Valley Memory 35
+S|Dreamlight Valley Memory 36|base||1.11|Bon Appétit!|Inspecting Remy's Mysterious Menu|Unlocked after inspecting Remy's Mysterious Menu from Inventory.|Dreamlight Valley Memory 36
+S|Dreamlight Valley Memory 37|eternity||1.12|The Trial of Eternity|Timebending in The Lagoon|« The Trial of Eternity » - Found Timebending using the Royal Hourglass in The Lagoon area of the Wild Tangle.|Dreamlight Valley Memory 37
+S|Dreamlight Valley Memory 38|eternity||1.12|The Trial of Eternity|Timebending in The Overlook|« The Trial of Eternity » - Found Timebending using the Royal Hourglass in The Overlook area of Ancient's Landing.|Dreamlight Valley Memory 38
+S|Dreamlight Valley Memory 39|eternity||1.12|The Trial of Eternity|Timebending in The Borderlands|« The Trial of Eternity » - Found Timebending using the Royal Hourglass in The Borderlands area of the Glittering Dunes.|Dreamlight Valley Memory 39
+S|Dreamlight Valley Memory 40|base||1.12|A Taste for Literature|In Chez Remy after speaking to Remy|« A Taste for Literature » - Found by picking up a memory shard on the ground in Chez Remy after speaking to Remy.|Dreamlight Valley Memory 40
+S|Dreamlight Valley Memory 41|base||1.13|Down to Earth|Find 3 Meteorite Fragments|« Down to Earth » - Found by collecting 3 Meteorite Fragments. They can be found next to Skull Rock on Dazzle Beach, in the Forest of Valor, and the Elephant Graveyard in the Sunlit Plateau.|Dreamlight Valley Memory 41
+S|Dreamlight Valley Memory 42|base||1.13|The Timon Talk|Open Donald's Map|« The Timon Talk » - Found by opening Donald's Map from Inventory after it is given to you by Donald Duck.|Dreamlight Valley Memory 42
+S|Dreamlight Valley Memory 43|storybook||Expansion 2-1|Memory Lane|The Library of Lore, Flynn Rider's House|« Memory Lane » - Found by picking up three fragments during the quest. The first is found beside The Lorekeeper, the second and third are found in Flynn Rider's House after delivering Ursula's Potion and Tiara.|Dreamlight Valley Memory 43
+S|Dreamlight Valley Memory 44|storybook||Expansion 2-1|Change Your Fate|The Library of Lore|« Change Your Fate » - Found after interacting with the globe in The Library of Lore.|Dreamlight Valley Memory 44
+S|Dreamlight Valley Memory 45|storybook||Expansion 2-1|Change Your Fate|Merida's House|« Change Your Fate » - Found by interacting with the Bo Staff Barrel inside Merida's House.|Aurora's Journals
+S|Dreamlight Valley Memory 46|storybook||Expansion 2-1|Change Your Fate|The Elysian Fields|« Change Your Fate » - Found after following Merida to the large horse statue beside the entrance to the Trial in The Elysian Fields.|Aurora's Journals
+S|Dreamlight Valley Memory 47|storybook||Expansion 2-1|Change Your Fate|The Wild Woods|« Change Your Fate » - Found beside the river in The Wild Woods.|Aurora's Journals
+S|Dreamlight Valley Memory 48|base||1.14|Preposterous Premonitions|In Sally's House and Cursed Cave|« Preposterous Premonitions » - Found by picking up a memory shard on the ground in Sally's House and Cursed Cave during the quest.|Dreamlight Valley Memory 48
+E|Dreamlight Valley Memory 49|base||1.14||Red Chest in Plaza|Festive Wrapping Paper event - Found by opening a red chest in the Plaza during the event, then picking up a memory shard on the ground.|Dreamlight Valley Memory 49
+S|Dreamlight Valley Memory 50|base||1.16|On a Wild Cheshire Chase|In Alice's House|« On a Wild Cheshire Chase » - On ground in Alice's House after eating Scavenger Hunt Note.|Dreamlight Valley Memory 50
+E|Dreamlight Valley Memory 51|base||1.16||"Purple Cracks" in ground|Found by Digging up glowing purple "Cheshire Cracks" during the Cheshire Cat Chaos event. The cracks can be found in Dreamlight Valley during the event, and have a chance to drop a Memory Shard which contains a piece of the Memory. The cracks spawn every 15 minutes in Dreamlight Valley, up to a maximum of 5 at a time.|Dreamlight Valley Memory 51
+S|Dreamlight Valley Memory 52|base||1.17|The Music's on the Walls|Glowing Musical Note|« The Music's on the Walls » - Dropped in a Pink Memory Orb after capturing a Glowing Musical Note, soon after beginning the quest.|Dreamlight Valley Memory 52
+S|Dreamlight Valley Memory 53|base||1.17|The Music's on the Walls|Digging on Deserted Island|« The Music's on the Walls » - Digging a sparkling hole on the Deserted Island.|Dreamlight Valley Memory 53
+S|Dreamlight Valley Memory 54|base||1.17|A Real Hideout|Inside Peter Pan's Hideout|« A Real Hideout » - Dropped on the ground inside Peter Pan's Hideout after delivering him Old Swing.|Dreamlight Valley Memory 54
+E|Dreamlight Valley Memory 55|base|4|1.17||"Golden Cracks" in ground|Found by removing special event obstacles which are directed to after Digging up glowing "Golden" dig spots during the Treasure Hunt event. The cracks can be found in Dreamlight Valley once per day during the event. After removing the correct obstacle, a chest will drop with a Memory Shard which contains a piece of the Memory. One clue crack will spawn each day during the event at 9am local t|Dreamlight Valley Memory 55
+S|Dreamlight Valley Memory 56|storybook||Expansion 2-2|Dreams and Dark Designs|Inside Aurora's House, Mount Olympus|« Dreams and Dark Designs » - The first half can be found as an orb in Aurora's House after interacting with the Spinning wheel, the second is found inside the trial in Mount Olympus. At the end of the trial, which can be accessed using the sign near the entrance, there is a large void which drops and orb that rewards the second piece of the memory when interacted with.|Dreamlight Valley Memory 56
+S|Dreamlight Valley Memory 57|storybook||Expansion 2-2|The Two Flames United|Unwritten Realms, 'Heart of Stories'|« The Two Flames United » - Found as a sparkling piece of paper on the ground in front of the typewriter in the 'Heart of Stories' area unlocked during the quest.|Aurora's Journals
+S|Dreamlight Valley Memory 58|storybook||Expansion 2-2|The Two Flames United|Unwritten Realms, 'Heart of Stories'|« The Two Flames United » - Found as a sparkling piece of paper on the ground in front of the typewriter in the 'Heart of Stories' area unlocked during the quest.|Aurora's Journals
+S|Dreamlight Valley Memory 59|storybook||Expansion 2-2|The Two Flames United|Unwritten Realms, 'Heart of Stories'|« The Two Flames United » - Found as a sparkling piece of paper on the ground in front of the typewriter in the 'Heart of Stories' area unlocked during the quest.|Aurora's Journals
+S|Dreamlight Valley Memory 60|base|10|1.18||Outside Chez Remy ; during Memory Mania|Remove Riley's Camera, which yields red Memory Shards and spawns about every hour outside Chez Remy in Dreamlight Valley during Memory Mania.|Dreamlight Valley Memory 60
+S|Dreamlight Valley Memory 61|base|3|1.19|Long Lost Loves|Pickup orbs in memory locations|Memory Blue: The first piece is given at the beginning of the quest Long Lost Loves by the Here and There fox. ; Memory Red: The second is found at the bridge in Frosted Heights during a quest step. ; Memory Yellow: The third is found at the bridge in Forest of Valor during a quest step.|Dreamlight Valley Memory 61
+E|Dreamlight Valley Memory 62|base|4|1.19||Feeding Ghostly "Zero" Fox||Dreamlight Valley Memory 62
+E|Dreamlight Valley Memory 63|base||1.19||Red Reward Chest in Plaza||Dreamlight Valley Memory 63
+S|Dreamlight Valley Memory 64|wishblossom||Expansion 3|The Music's on the Walls|By the wishing well in Wishblossom Ranch|« The Music's on the Walls » - Dropped in a Pink Memory Orb after capturing a Glowing Musical Note, soon after beginning the quest.|Dreamlight Valley Memory 64
+S|Dreamlight Valley Memory 65|wishblossom||Expansion 3|The Music's on the Walls|The Ruins|« The Music's on the Walls » - Dropped in a Pink Memory Orb after capturing a Glowing Musical Note, soon after beginning the quest.|Dreamlight Valley Memory 65
+E|Dreamlight Valley Memory 66|base|4|1.20||Feeding Frosty Rabbit||Dreamlight Valley Memory 66
+S|Dreamlight Valley Memory 67|base||1.18|Create a Bear|Inside Out|« Create a Bear » - Found after picking up a sparkling piece of paper on the ground inside the Inside Out Realm, after reassembling the memory using the console.|Dreamlight Valley Memory 67
+S|Dreamlight Valley Memory 68|base||1.21||Lady and the Tramp|Lady and the Tramp - Found after interacting with a sparkling piece of paper on the locked door inside the dog kennel inside the Lady and the Tramp Realm.|Dreamlight Valley Memory 68
+S|Dreamlight Valley Memory 69|base||1.21|The Spaghetti Incident;Life's a (Meat)Ball;A Curious Dish|Mystical Cave, Mickey's House, Lady and Tramp's House|« The Spaghetti Incident » - Found in a green orb, dropped after turning in Rolling Spaghetti to Lady inside the Mystical Cave. ; « Life's a (Meat)Ball » - Found in a yellow orb, dropped after turning in Magical Meatballs to Lady collected from Mickey's House. ; « A Curious Dish » - Found in a pink orb, dropped after turning in Memorable Spaghetti and Meatballs to Lady collected from Lady and Tram|Dreamlight Valley Memory 69
+S|Dreamlight Valley Memory 71|base||1.22|Whispers in the Wind|Mysterious Island|« Whispers in the Wind » - Found after picking up a pink memory orb after speaking to Moana next to the Swirling Flower Petal Wind on the Mysterious Island.|Dreamlight Valley Memory 71
+S|Dreamlight Valley Memory 72|base||1.22|A Raccoon's Return|Dazzle Beach|« A Raccoon's Return » - Found after picking up a fishing up Meeko from the swirling whirlpool, then reading The Realmweaver's Note in Inventory.|Dreamlight Valley Memory 72
+S|Dreamlight Valley Memory 74|base||1.23|Aquatic Musings|After eating Divination Meal|« Aquatic Musings » - Unlocked after eating Divination Meal which is cooked using Ingredients and a Grayscale Trout caught during the quest.|Dreamlight Valley Memory 74
+S|Dreamlight Valley Memory 75|honeyglow|3|Adventure Pack 1|Interlude: The Misplaced Honey|Interacting with Honeypots|« Interlude: The Misplaced Honey » - It is unlocked in three parts, which are collected after giving items to Winnie the Pooh: ; Memory Pink - Unlocked after giving Winnie the Pooh any Honeypot ; Memory Green - Behind a shelf which slides to the side and reveals a Buried Honeypot, then deliver that to Winnie the Pooh. ; Memory Yellow - Found beside a bookshelf after delivering Tummy Tonic to Winni|Dreamlight Valley Memory 75
+S|Dreamlight Valley Memory 76|honeyglow||Adventure Pack 1|Chapter 1: All You Need Is Honey|Playing hide-and-seek with Winnie the Pooh|« Chapter 1: All You Need Is Honey » - Unlocked after speaking to Winnie the Pooh after finding his final hiding spot in Drowsybloom Acre.|Dreamlight Valley Memory 76
+S|Dreamlight Valley Memory 77|honeyglow||Adventure Pack 1|Chapter 1: All You Need Is Honey|After picking up note|« Chapter 1: All You Need Is Honey » - Unlocked after picking up a note on the ground beside a group of twistroots in Drowsybloom Acre.|Dreamlight Valley Memory 77
+S|Dreamlight Valley Memory 78|honeyglow||Adventure Pack 1|Chapter 2: About Thought, Fog, and Light|After speaking to Pooh near the fog|« Chapter 2: About Thought, Fog, and Light » - After speaking to Winnie the Pooh beside the fog in Drowsybloom Acre, a pink Memory Shard will drop with this memory.|Dreamlight Valley Memory 78
+S|Dreamlight Valley Memory 79|honeyglow||Adventure Pack 1|Interlude: The Misplaced Honey|In Everoak Tree|« Interlude: The Misplaced Honey » - Unlocked after placing Sun-Glow Honeypot in the alcove in the Everoak Tree, then picking up the pink Memory Shard that drops.|Dreamlight Valley Memory 79
+S|Dreamlight Valley Memory 80|honeyglow||Adventure Pack 1|Interlude 2: The Gloomy Hollow|Watering Repaired Sun-Glow Honeypot|« Interlude 2: The Gloomy Hollow » - Drops after watering Repaired Sun-Glow Honeypot in alcove in the Everoak Tree.|Dreamlight Valley Memory 80
+S|Dreamlight Valley Memory 81|honeyglow||Adventure Pack 1|Interlude 3: The Shadowy Surprise|After placing Sun-Glow Honeypot into alcove in Everoak Tree|« Interlude 3: The Shadowy Surprise » - Collected from a pink Memory Shard which drops after placing the Sun-Glow Honeypot into the alcove in the Everoak Tree.|Dreamlight Valley Memory 81
+S|Dreamlight Valley Memory 82|honeyglow||Adventure Pack 1|Interlude 4: Curiosity Satisfied|From pillar after restoring it|« Interlude 4: Curiosity Satisfied » - Collected from a pink Memory Shard after restoring the flow of honey to the pillar inside the Everoak Tree.|Dreamlight Valley Memory 82
+S|Dreamlight Valley Memory 83|honeyglow||Adventure Pack 1|Chapter 8: The Little Big Forest|Note in Piglet's House|« Chapter 8: The Little Big Forest » - Unlocked after picking up a note on the floor inside Piglet's House.|Dreamlight Valley Memory 83
+S|Dreamlight Valley Memory 84|honeyglow||Adventure Pack 1|Chapter 8: The Little Big Forest|Note on ground after repairing Babbling Pond|« Chapter 8: The Little Big Forest » - Found after picking up a note on the ground beside Piglet, after repairing the Babbling Pond in the Braveheart Grove.|Dreamlight Valley Memory 84
+S|Dreamlight Valley Memory 85|honeyglow||Adventure Pack 1|Chapter 10: Most Grand Adventure|Digging in Nectar Apiary|« Chapter 10: Most Grand Adventure » - Digging near red flagpole in Nectar Apiary.|Dreamlight Valley Memory 85
+S|Dreamlight Valley Memory 86|honeyglow||Adventure Pack 1|Chapter 12: Old Plans, New Wind|Found near the windmill in the Nectar Apiary|« Chapter 12: Old Plans, New Wind » - Found on the ground after picking up journal next to windmills in the Nectar Apiary.|Dreamlight Valley Memory 86
+S|Dreamlight Valley Memory 87|honeyglow||Adventure Pack 1|Chapter 12: Old Plans, New Wind|Found on the ground after watering corrupted lantern|« Chapter 12: Old Plans, New Wind » - Drops on the ground after watering corrupted lantern during quest.|Dreamlight Valley Memory 87
+S|Dreamlight Valley Memory 88|base||1.24|Ralph Breaks the Valley|After 'fixing' glitchy furniture|« Ralph Breaks the Valley » - Unlocked after hitting 'glitched' furniture in Villager houses, there are three pieces to collect. Piece one drops in Tiana's House after fixing a grandfather clock and piano. Piece two drops in Alice's House, after fixing a couch, hat stand, and large dice. Piece three drops in Peter Pan's Hideout after fixing a gem bag, map table, tent, and telescope.|Dreamlight Valley Memory 88
+S|Dreamlight Valley Memory 89|base||1.25|Oogie Boogie's Big Game|Oogie Boogie's "board game"|« Oogie Boogie's Big Game » - Unlocked after picking up a blue memory orb after stepping on a blue tile during Oogie Boogie's board game.|Dreamlight Valley Memory 89
+S|Dreamlight Valley Memory 90|base||1.25|Oogie Boogie's Big Game|Oogie Boogie's "board game"|« Oogie Boogie's Big Game » - Unlocked after picking up a blue memory orb after stepping on a blue tile during Oogie Boogie's board game.|Dreamlight Valley Memory 90
+S|Dreamlight Valley Memory 91|base||1.25|Oogie Boogie's Big Game|Oogie Boogie's "board game"|« Oogie Boogie's Big Game » - Unlocked after picking up a blue memory orb after stepping on a blue tile during Oogie Boogie's board game.|Dreamlight Valley Memory 91
+S|Dreamlight Valley Memory 92|keepsake||Expansion 4|The Four Guardians|From Mysterious Treasure Map|« The Four Guardians » - Given as a Mysterious Treasure Map after completing 4/7 tasks for the Trial of Discovery.|Dreamlight Valley Memory 92
+S|Dreamlight Valley Memory 93|keepsake||Expansion 4|Just Keep Swimming|From Torn Label|« Just Keep Swimming » - From Torn Label, which is attached to a mail message titled "Kindly keep your things off my beach..." from Ursula.|Dreamlight Valley Memory 93
+S|Dreamlight Valley Memory 94|keepsake||Expansion 4|Donut of Destiny|Map in Pirate Hideout|« Donut of Destiny » - From the large map hanging in the pirate hideout on the east side of Peppermint Plaza.|Dreamlight Valley Memory 94
+S|Dreamlight Valley Memory 95|keepsake||Expansion 4|Not All Treasure Is Gold|Completing Toucan Island Puzzle|« Not All Treasure Is Gold » - After completing the "Toucan Island Puzzle".|Dreamlight Valley Memory 95
+S|Dreamlight Valley Memory 100|keepsake||Expansion 4|Not All Treasure Is Gold|Hanging Ship's Lantern|« Not All Treasure Is Gold » - After hanging Ship's Lantern inside Captain Jack Sparrow's Hideout.|Dreamlight Valley Memory 100
+S|Dreamlight Valley Memory 99|keepsake||Expansion 4|A Villainous Twist|From Strange Note|« A Villainous Twist » - Using the Strange Note picked up from the floor while searching The Jolly Roger.|Dreamlight Valley Memory 99
+S|Dreamlight Valley Memory 101|base||1.26|Stitching Memories|Dropped by Lilo in Stitch's House|« Stitching Memories » - Dropped as a Memory Shard by Lilo after freeing her from the Mysterious Portal inside Stitch's House.|Dreamlight Valley Memory 101
+E|Events Memory 7|base|4|1.22||Fishing in "Red & Gold Pools"|Found by removing special event obstacles which are directed to after Fishing up "Red and Gold" ripple spots during the Treasure Hunt event. The ripples can be found in Dreamlight Valley once per day during the event. After removing the correct obstacle, a chest will drop with a Memory Shard which contains a piece of the Memory. One clue ripple will spawn each day during the event at 9am loca|Events Memory 7
+E|Events Memory 8|base|4|1.22||"Capybara Critter" puzzle||Events Memory 8
+E|Events Memory 9|base||1.22||Red Reward Chest on event island||Events Memory 9
+E|Events Memory 10|base||1.24||Memory Mania Clue given by Joy||Events Memory 10
+E|Events Memory 11|base||1.24||Memory Mania Clue (2) given by Joy||Events Memory 11
+E|Events Memory 12|base||1.24||Memory Mania Clue (3) given by Joy||Events Memory 12

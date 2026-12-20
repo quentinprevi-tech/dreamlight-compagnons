@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it } from 'vitest'
 import { applyRestore, createBackup, parseBackupText, planRestore } from '../../lib/backup'
 import { commit, readEntries, resetStoreForTests } from '../../lib/db'
 import { loadNames, updateCustomName } from '../../lib/names'
-import { ANIGAMI_BY_ID, ANIGAMI_TYPES, FAMILY_LABEL, TALES, TALE_BY_ID, isAnigamiId, isTaleId } from './data'
+import { ANIGAMI_BY_ID, ANIGAMI_TYPES, FAMILY_LABEL, TALES, TALE_BY_ID, ZONE_FR, isAnigamiId, isTaleId } from './data'
 import { anigamiName, taleName } from './display'
 import {
   LOG_LIMIT,
@@ -48,6 +48,23 @@ describe('données : 39 puzzles et 21 types d’anigamis vérifiés sur le wiki'
     expect(ANIGAMI_TYPES.filter((a) => a.origin === 'catch')).toHaveLength(16)
     expect(ANIGAMI_TYPES.filter((a) => a.origin === 'quest').map((a) => a.id)).toEqual(['rainbow-bird', 'neverafter-demon', 'rainbow-demon', 'neverafter-frog', 'rainbow-frog'])
     for (const a of ANIGAMI_TYPES) expect(a.locations.length, a.id).toBeGreaterThan(0)
+  })
+
+  it('images du wiki : un fichier par type, nommé d’après le nom anglais, chemin de dossiers cohérent', () => {
+    for (const a of ANIGAMI_TYPES) {
+      expect(a.img, a.id).toMatch(/^[0-9a-f]\/[0-9a-f]{2}\/[A-Za-z_]+_Snippet\.png$/)
+      expect(a.img.split('/')[2], a.id).toBe(`${a.nameEn.replace(/ /g, '_')}.png`)
+      expect(a.img.split('/')[1].startsWith(a.img[0]), a.id).toBe(true)
+    }
+    expect(new Set(ANIGAMI_TYPES.map((a) => a.img)).size).toBe(21)
+  })
+
+  it('zones françaises : celles des guides ; aucune zone inventée, le reste reste en anglais', () => {
+    expect(ZONE_FR['The Fiery Plains']).toBe('Plaines ardentes')
+    expect(ZONE_FR.Everafter).toBeUndefined()
+    // toute zone traduite est bien une zone utilisée par au moins un type
+    const used = new Set(ANIGAMI_TYPES.flatMap((a) => a.locations))
+    for (const z of Object.keys(ZONE_FR)) expect(used.has(z), z).toBe(true)
   })
 
   it('les objets de quête ne servent qu’aux deux puzzles « de quête » ; l’oiseau blanc à aucun', () => {

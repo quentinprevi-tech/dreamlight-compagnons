@@ -43,7 +43,7 @@ test('Pets Tracker : nourrir une fois par jour, retrouver l’état après recha
   await expect(page.getByRole('heading', { name: 'Animaux' })).toBeVisible()
   await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 41') // jeu de base seul tant que rien n'est choisi
   await chooseAllExtensions(page)
-  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 90')
+  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 105')
 
   // 23 h 50 : un nourrissage est compté ; un second appui le même jour ne change rien
   await page.getByRole('button', { name: 'Nourri aujourd’hui : Capybara classique' }).click()
@@ -133,13 +133,13 @@ test('noms personnalisés et extensions : enregistrés dans le vrai IndexedDB et
   await page.keyboard.press('Escape')
   await page.getByText(/Mes extensions/).click()
   await page.getByRole('checkbox', { name: 'Bois Honeyglow' }).uncheck()
-  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 86')
+  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 101')
 
   await page.reload()
   await expect(page.getByRole('button', { name: /^Lapin blanc/ })).toBeVisible()
-  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 86')
+  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 101')
   expect(await stored(page, 'names')).toEqual({ 'critter:white-rabbit': 'Lapin blanc' })
-  expect(await stored(page, 'critters')).toMatchObject({ configured: true, owned: { eternity: true, storybook: true, wishblossom: true, honeyglow: false } })
+  expect(await stored(page, 'critters')).toMatchObject({ configured: true, owned: { eternity: true, storybook: true, wishblossom: true, honeyglow: false, keepsake: true } })
 })
 
 test('export puis restauration : le suivi des animaux revient', async ({ page }) => {
@@ -170,7 +170,7 @@ test('export puis restauration : le suivi des animaux revient', async ({ page })
   await expect(page.getByText('Sauvegarde restaurée ✓')).toBeVisible()
   await page.goto('/#/collection/animaux')
   await expect(page.getByRole('button', { name: /^Capybara classique/ })).toContainText('🐾 1/3')
-  await expect(page.getByTestId('critters-obtained')).toHaveText('1 obtenu sur 90')
+  await expect(page.getByTestId('critters-obtained')).toHaveText('1 obtenu sur 105')
 })
 
 test('hors ligne : le Pets Tracker fonctionne et garde ses données', async ({ page, context }) => {
@@ -235,7 +235,7 @@ test('configuration initiale : rien n’est supposé, choix conservé après rec
   const setup = page.getByTestId('extensions-setup')
   await expect(setup).toBeVisible()
   await expect(setup.getByRole('checkbox', { name: 'Jeu de base (toujours inclus)' })).toBeDisabled()
-  for (const name of [/Éternité/, /Vallon des contes/, /Wishblossom/, /Honeyglow/]) await expect(setup.getByRole('checkbox', { name })).not.toBeChecked()
+  for (const name of [/Éternité/, /Vallon des contes/, /Wishblossom/, /Honeyglow/, /Keepsake/]) await expect(setup.getByRole('checkbox', { name })).not.toBeChecked()
   await expect(page.getByText('Capybara classique')).toHaveCount(0)
   expect(await stored(page, 'critters')).toBeUndefined() // rien d'enregistré tant qu'elle n'a pas validé
 
@@ -252,13 +252,13 @@ test('configuration initiale : rien n’est supposé, choix conservé après rec
   await page.goto('/#/collection/animaux/aujourdhui')
   const first = Number(/\/(\d+)/.exec((await todayCount(page).textContent())!)![1])
   await page.goto('/#/collection/animaux')
-  await page.getByText('Mes extensions (1/4)').click()
+  await page.getByText('Mes extensions (1/5)').click()
   await page.getByRole('button', { name: 'Tout sélectionner' }).click()
-  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 90')
+  await expect(page.getByTestId('critters-obtained')).toHaveText('0 obtenu sur 105')
   await page.goto('/#/collection/animaux/aujourdhui')
   const second = Number(/\/(\d+)/.exec((await todayCount(page).textContent())!)![1])
   expect(second).toBeGreaterThan(first)
-  expect(await stored(page, 'critters')).toMatchObject({ configured: true, owned: { eternity: true, storybook: true, wishblossom: true, honeyglow: true } })
+  expect(await stored(page, 'critters')).toMatchObject({ configured: true, owned: { eternity: true, storybook: true, wishblossom: true, honeyglow: true, keepsake: true } })
 })
 
 test('seuils de nourrissage : exact, « au moins » et inconnu, sans garantie d’obtention', async ({ page }) => {

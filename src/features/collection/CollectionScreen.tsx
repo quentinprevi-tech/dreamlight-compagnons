@@ -2,6 +2,8 @@ import { ProgressBar } from '../../components/ProgressBar'
 import { hrefFor } from '../../lib/router'
 import { obtainedStats } from '../critters/model'
 import type { CrittersState } from '../critters/useCritters'
+import { summarizeMemories } from '../memories/model'
+import type { MemoriesState } from '../memories/useMemories'
 import { summarizeRecipes } from '../recipes/model'
 import type { RecipesState } from '../recipes/useRecipes'
 import { summarizeTales } from '../tales/model'
@@ -9,8 +11,9 @@ import type { TalesState } from '../tales/useTales'
 import { COLLECTION_SECTIONS, type CollectionSection } from './sections'
 
 /** Accueil de l'onglet Collection : un accès par type d'élément à suivre. */
-export function CollectionScreen({ critters, tales, recipes }: { critters: CrittersState; tales: TalesState; recipes: RecipesState }) {
+export function CollectionScreen({ critters, tales, recipes, memories }: { critters: CrittersState; tales: TalesState; recipes: RecipesState; memories: MemoriesState }) {
   const stats = obtainedStats(critters.data)
+  const souvenirs = summarizeMemories(memories.data)
   const puzzles = summarizeTales(tales.data)
   const cookbook = summarizeRecipes(recipes.data)
 
@@ -42,6 +45,14 @@ export function CollectionScreen({ critters, tales, recipes }: { critters: Critt
             <span className="block text-xs font-semibold text-plum-700" data-testid="recipes-card-progress">
               {cookbook.known} connue{cookbook.known > 1 ? 's' : ''} sur {cookbook.total}
               {cookbook.favorites > 0 && ` · ${cookbook.favorites} favorite${cookbook.favorites > 1 ? 's' : ''}`}
+            </span>
+          </span>
+        )}
+        {s.id === 'memories' && (
+          <span className="mt-2 block space-y-1">
+            <ProgressBar done={souvenirs.done} total={souvenirs.total} label="Souvenirs obtenus" />
+            <span className="block text-xs font-semibold text-plum-700" data-testid="memories-card-progress">
+              {souvenirs.done} obtenu{souvenirs.done > 1 ? 's' : ''} sur {souvenirs.total}
             </span>
           </span>
         )}

@@ -36,12 +36,12 @@ async function openRecipes(page: Page) {
   await expect(search(page)).toBeVisible()
 }
 
-test('depuis Collection : la carte Recettes ouvre l’encyclopédie de 480 recettes sans débordement à 360 px', async ({ page }) => {
+test('depuis Collection : la carte Recettes ouvre l’encyclopédie de 517 recettes sans débordement à 360 px', async ({ page }) => {
   await page.goto('/#/collection')
-  await expect(page.getByTestId('recipes-card-progress')).toHaveText('0 connue sur 480')
+  await expect(page.getByTestId('recipes-card-progress')).toHaveText('0 connue sur 517')
   await page.getByRole('link', { name: /Recettes/ }).click()
   await expect(search(page)).toBeVisible()
-  await expect(count(page)).toHaveText('480 recettes')
+  await expect(count(page)).toHaveText('517 recettes')
   await noOverflow(page)
   await page.getByRole('button', { name: /Afficher plus/ }).click()
   await noOverflow(page)
@@ -55,13 +55,13 @@ test('cocher une recette connue et une favorite : enregistré dans IndexedDB, co
   await expect.poll(async () => Object.keys((await recipes(page)).known)).toEqual(['waffles'])
   await expect.poll(async () => Object.keys((await recipes(page)).favorites)).toEqual(['waffles'])
   await page.reload()
-  await expect(page.getByTestId('recipes-progress')).toHaveText('1 connue sur 480 · 1 favorite')
+  await expect(page.getByTestId('recipes-progress')).toHaveText('1 connue sur 517 · 1 favorite')
   await page.getByRole('button', { name: /✓ Connues \(1\)/ }).click()
   await expect(count(page)).toHaveText('1 recette')
   // Redécouverte : décocher puis recocher
   await rows(page).first().getByRole('checkbox', { name: /^Connue/ }).click()
   await expect.poll(async () => (await recipes(page)).known).toEqual({})
-  await page.getByRole('button', { name: /Toutes \(480\)/ }).click()
+  await page.getByRole('button', { name: /Toutes \(517\)/ }).click()
   await search(page).fill('waffles')
   await rows(page).first().getByRole('checkbox', { name: /^Connue/ }).click()
   await expect.poll(async () => Object.keys((await recipes(page)).known)).toEqual(['waffles'])
@@ -122,11 +122,11 @@ test('hors ligne : le livre de recettes (chargé à la demande) est disponible e
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   // Le fichier de données doit être pré-chargé par le service worker AVANT de couper le réseau
   await page.goto('/#/collection/recettes')
-  await expect(count(page)).toHaveText('480 recettes')
+  await expect(count(page)).toHaveText('517 recettes')
 
   await context.setOffline(true)
   await page.reload()
-  await expect(count(page)).toHaveText('480 recettes')
+  await expect(count(page)).toHaveText('517 recettes')
   await search(page).fill('pasta')
   await rows(page).first().getByRole('checkbox', { name: /^Connue/ }).click()
   await expect.poll(async () => Object.keys((await recipes(page)).known).length).toBe(1)
@@ -166,10 +166,10 @@ test('hors ligne : première ouverture des recettes, module jamais demandé avan
   await context.setOffline(true)
   await page.reload() // page neuve : le module n'est toujours pas en mémoire
   await page.goto('/#/collection/recettes')
-  await expect(count(page)).toHaveText('480 recettes')
+  await expect(count(page)).toHaveText('517 recettes')
   expect(requested.filter((u) => /catalog\.data/.test(u)).length).toBeGreaterThan(0) // servi par le service worker
   await search(page).fill('pasta')
-  await expect(count(page)).not.toHaveText('480 recettes')
+  await expect(count(page)).not.toHaveText('517 recettes')
   await context.setOffline(false)
 })
 
@@ -183,6 +183,6 @@ test('hors ligne sans service worker : l’échec du chargement est géré, puis
   await expect(page.getByRole('button', { name: 'Réessayer' })).toBeVisible()
   await context.setOffline(false)
   await page.getByRole('button', { name: 'Réessayer' }).click()
-  await expect(count(page)).toHaveText('480 recettes')
+  await expect(count(page)).toHaveText('517 recettes')
   await context.close()
 })

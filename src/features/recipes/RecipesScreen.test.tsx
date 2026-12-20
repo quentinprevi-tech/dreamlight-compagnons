@@ -26,14 +26,14 @@ describe('Recettes', () => {
     window.location.hash = ''
   })
 
-  it('charge le catalogue à la demande et affiche 480 recettes (60 à la fois)', async () => {
+  it('charge le catalogue à la demande et affiche 517 recettes (60 à la fois)', async () => {
     const user = userEvent.setup()
     await open(user)
-    expect(count()).toBe('480 recettes')
+    expect(count()).toBe('517 recettes')
     expect(rows()).toHaveLength(60)
     await user.click(screen.getByRole('button', { name: /Afficher plus/ }))
     expect(rows()).toHaveLength(120)
-    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('0 connue sur 480 · 0 favorite')
+    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('0 connue sur 517 · 0 favorite')
   })
 
   it('recherche en français et en anglais', async () => {
@@ -56,20 +56,20 @@ describe('Recettes', () => {
     await user.type(screen.getByLabelText('Rechercher une recette'), 'waffles')
     await user.click(within(rows()[0]).getByRole('checkbox', { name: /^Connue/ }))
     await waitFor(async () => expect(Object.keys((await loadRecipes()).known)).toEqual(['waffles']))
-    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('1 connue sur 480')
+    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('1 connue sur 517')
     await user.click(screen.getByRole('button', { name: /✓ Connues \(1\)/ }))
     expect(count()).toBe('1 recette')
     await go('#/collection')
-    expect(await screen.findByTestId('recipes-card-progress')).toHaveTextContent('1 connue sur 480')
+    expect(await screen.findByTestId('recipes-card-progress')).toHaveTextContent('1 connue sur 517')
   })
 
   it('favorites, filtres de type, d’origine et d’étoiles', async () => {
     const user = userEvent.setup()
     await open(user)
     await user.click(screen.getByRole('button', { name: 'DLC' }))
-    expect(count()).toBe('261 recettes')
+    expect(count()).toBe('298 recettes')
     await user.click(screen.getByRole('button', { name: '🍰 Desserts' }))
-    expect(count()).toBe('77 recettes')
+    expect(count()).toBe('92 recettes') // 77 + 15 desserts de The Keepsake Sea
     await user.click(screen.getByRole('button', { name: '★★★★★' }))
     const n = rows().length
     expect(n).toBeGreaterThan(0)
@@ -121,7 +121,7 @@ describe('Recettes', () => {
     const exigeOuPossible = Number(count()!.split(' ')[0])
     expect(exigeOuPossible).toBeGreaterThan(5)
     await user.click(screen.getByRole('button', { name: 'Retirer le filtre d’ingrédient' }))
-    expect(count()).toBe('480 recettes')
+    expect(count()).toBe('517 recettes')
   })
 
   it('renommer une recette : le nom personnalisé est cherchable et ne devient pas un nom officiel', async () => {
@@ -177,6 +177,6 @@ describe('Recettes', () => {
     await commit({ set: [['recipes', { known: { waffles: '2026-11-09T10:00:00.000Z', coffee: '2026-11-09T10:00:00.000Z' }, favorites: {} }]] })
     const user = userEvent.setup()
     await open(user)
-    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('2 connues sur 480')
+    expect(screen.getByTestId('recipes-progress')).toHaveTextContent('2 connues sur 517')
   })
 })

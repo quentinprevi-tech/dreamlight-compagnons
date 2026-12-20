@@ -65,6 +65,8 @@ export interface AnigamiType {
   /** Lieux du wiki (noms anglais) */
   locations: string[]
   note?: string
+  /** Chemin MediaWiki de l'image (« c/c9/Blue_Bird_Snippet.png »), vignette sur le wiki : jamais copiée dans l'application */
+  img: string
 }
 
 export type CostStatus = 'verified' | 'single-source' | 'conflict'
@@ -84,7 +86,7 @@ export interface Tale {
   otherReading?: string
 }
 
-const T = (id: string, nameEn: string, nameFr: string | undefined, family: AnigamiFamily, origin: 'catch' | 'quest', locations: string[], note?: string): AnigamiType => ({
+const T = (id: string, nameEn: string, nameFr: string | undefined, family: AnigamiFamily, origin: 'catch' | 'quest', locations: string[], note?: string): Omit<AnigamiType, 'img'> => ({
   id,
   nameEn,
   ...(nameFr ? { nameFr } : {}),
@@ -96,8 +98,47 @@ const T = (id: string, nameEn: string, nameFr: string | undefined, family: Aniga
 
 const QUEST_NOTE = (quest: string) => `Objet de quête (pas capturable au filet) : obtenu pendant la quête « ${quest} » (nom anglais).`
 
+/** Images du wiki (fichier « <nom anglais>.png », chemin par MD5 du nom ; 21 URL vérifiées en HTTP 200 le 2026-12-20). */
+const IMG: Record<string, string> = {
+  'blue-bird': 'c/c9/Blue_Bird_Snippet.png', 'green-bird': 'd/da/Green_Bird_Snippet.png', 'red-bird': '1/1c/Red_Bird_Snippet.png',
+  'shadowy-bird': '0/0d/Shadowy_Bird_Snippet.png', 'yellow-bird': 'b/be/Yellow_Bird_Snippet.png', 'white-bird': '8/85/White_Bird_Snippet.png',
+  'rainbow-bird': '1/18/Rainbow_Bird_Snippet.png', 'blue-demon': '1/11/Blue_Demon_Snippet.png', 'green-demon': '9/9f/Green_Demon_Snippet.png',
+  'pink-demon': 'a/ad/Pink_Demon_Snippet.png', 'red-demon': 'b/bd/Red_Demon_Snippet.png', 'shadowy-demon': 'c/cb/Shadowy_Demon_Snippet.png',
+  'neverafter-demon': '9/9d/Neverafter_Demon_Snippet.png', 'rainbow-demon': '8/82/Rainbow_Demon_Snippet.png', 'green-frog': 'a/a6/Green_Frog_Snippet.png',
+  'pink-frog': 'd/d9/Pink_Frog_Snippet.png', 'purple-frog': 'b/bc/Purple_Frog_Snippet.png', 'shadowy-frog': 'f/f0/Shadowy_Frog_Snippet.png',
+  'yellow-frog': '0/0f/Yellow_Frog_Snippet.png', 'neverafter-frog': 'b/be/Neverafter_Frog_Snippet.png', 'rainbow-frog': '9/9e/Rainbow_Frog_Snippet.png',
+}
+
+/**
+ * Noms français des zones, relevés dans des guides (Gamosaurus, Gamewave, Millenium, PlayStation FR ; 2024-2025) : NON officiels,
+ * non vérifiés en jeu. Une zone absente de cette liste garde son nom anglais du wiki (« Everafter », lieux de quête).
+ */
+export const ZONE_FR: Readonly<Record<string, string>> = {
+  'The Bind': 'La Reliure',
+  'The Library of Lore': 'Bibliothèque du Savoir',
+  'The Elysian Fields': 'Champs Élysées',
+  'The Wild Woods': 'Bois sauvages',
+  'The Fiery Plains': 'Plaines ardentes',
+  'The Fallen Fortress': 'Forteresse tombée',
+  'Mount Olympus': 'Mont Olympe',
+  "The Statue's Shadow": 'Ombre de la Statue',
+  'Teapot Falls': 'Chutes de la Théière',
+  'The Beanstalk Marshes': 'Marais du Haricot magique',
+  Mythopia: 'Mythopie',
+  'Unwritten realms': 'Royaume sans mots',
+}
+
+/** Conseils de capture par famille, d'après les guides français (PlayStation FR 20/11/2024, Millenium 24/11/2024) ; aucun repère précis ni horaire n'est documenté. */
+export const CATCH_TIPS: Record<AnigamiFamily, string> = {
+  bird: 'Les oiseaux sont les plus faciles à attraper ; un piège à feuille les ralentit.',
+  demon: 'Les démons restent fixes au départ puis bougent après chaque coup de filet ; il faut plusieurs coups selon leur couleur.',
+  frog: 'Les grenouilles sont rapides et sautent : un piège à feuille, de fée ou olympique les ralentit.',
+}
+export const CATCH_COMMON =
+  'Capture au filet royal : appui bref (geste vertical) ou appui maintenu puis relâché (balayage horizontal, jugé plus facile). Les pièges à leurre attirent les types rares ; un compagnon au métier de capture peut en donner en plus. Aucun guide consulté ne donne d’heure, de météo ni de repère plus précis que la zone.'
+
 /** Dans l'ordre d'affichage : oiseaux, démons, grenouilles ; objets de quête à la fin de chaque famille. */
-export const ANIGAMI_TYPES: AnigamiType[] = [
+const BASE_TYPES: Omit<AnigamiType, 'img'>[] = [
   T('blue-bird', 'Blue Bird Snippet', 'Anigami oiseau bleu', 'bird', 'catch', ['The Bind']),
   T('green-bird', 'Green Bird Snippet', 'Anigami oiseau vert', 'bird', 'catch', ['The Elysian Fields']),
   T('red-bird', 'Red Bird Snippet', 'Anigami oiseau rouge', 'bird', 'catch', ['The Library of Lore']),
@@ -120,6 +161,8 @@ export const ANIGAMI_TYPES: AnigamiType[] = [
   T('neverafter-frog', 'Neverafter Frog Snippet', undefined, 'frog', 'quest', ['Throne room in Maleficent\'s Castle'], QUEST_NOTE('The Mistress of All Evil')),
   T('rainbow-frog', 'Rainbow Frog Snippet', undefined, 'frog', 'quest', ['Unwritten realms'], QUEST_NOTE('The Tales That Bind')),
 ]
+
+export const ANIGAMI_TYPES: AnigamiType[] = BASE_TYPES.map((a) => ({ ...a, img: IMG[a.id] }))
 
 export const FAMILY_LABEL: Record<AnigamiFamily, string> = { bird: 'Oiseaux', demon: 'Démons', frog: 'Grenouilles' }
 export const FAMILY_EMOJI: Record<AnigamiFamily, string> = { bird: '🐦', demon: '😈', frog: '🐸' }

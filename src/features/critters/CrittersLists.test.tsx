@@ -12,7 +12,7 @@ async function go(hash: string) {
   window.dispatchEvent(new HashChangeEvent('hashchange'))
 }
 const settle = () => new Promise((r) => setTimeout(r, 60))
-const ALL = { eternity: true, storybook: true, wishblossom: true, honeyglow: true }
+const ALL = { eternity: true, storybook: true, wishblossom: true, honeyglow: true, keepsake: true }
 const seed = (progress: object = {}) => commit({ set: [['critters', { owned: ALL, configured: true, progress }]] })
 const rows = () => screen.getAllByRole('checkbox', { name: /^Obtenu :/ })
 const rowNames = () => rows().map((r) => r.getAttribute('aria-label')!.replace('Obtenu : ', ''))
@@ -46,7 +46,7 @@ describe('Animaux : tri, filtre par capacité de collecte et niveau du compagnon
     expect(await screen.findByTestId('critters-sorted')).toBeInTheDocument()
     expect(screen.queryByTestId('biome-peaceful-meadow')).not.toBeInTheDocument()
     const asc = rowNames()
-    expect(asc).toHaveLength(90)
+    expect(asc).toHaveLength(105)
     expect(asc).toEqual(sorted(asc))
     expect(screen.getByRole('heading', { name: /Triés par nom \(A → Z\)/ })).toBeInTheDocument()
     expect(within(screen.getByTestId('active-filters')).getByRole('button', { name: 'Retirer : Tri : Nom (A → Z)' })).toBeInTheDocument()
@@ -81,36 +81,29 @@ describe('Animaux : tri, filtre par capacité de collecte et niveau du compagnon
     expect(within(active).getAllByRole('button').map((b) => b.textContent)).toEqual(['Recherche : « lapin » ✕', 'À obtenir ✕', 'Tri : Nom (A → Z) ✕', 'Tout réinitialiser'])
   })
 
-  it('filtre par capacité de collecte : Fruits, Non renseignée, rappel du filtre actif et retour à tout afficher', async () => {
+  it('filtre par capacité de collecte : Extraction, rappel du filtre actif et retour à tout afficher', async () => {
     const user = userEvent.setup()
     await seed()
     render(<App />)
     await go('#/collection/animaux')
     await screen.findByRole('heading', { name: 'Animaux' })
-    expect(rows()).toHaveLength(90)
+    expect(rows()).toHaveLength(105)
     expect(screen.queryByTestId('gather-note')).not.toBeInTheDocument()
+    // Toutes les variantes ont une capacité d'après le wiki : pas de filtre « Non renseignée » vide
+    expect(screen.queryByRole('button', { name: '❔ Non renseignée' })).not.toBeInTheDocument()
 
-    await user.click(screen.getByRole('button', { name: '🍎 Fruits' }))
-    expect(rowNames().sort()).toEqual(['Écureuil noir', 'Écureuil classique', 'Écureuil gris', 'Red Squirrel', 'White Squirrel'].sort())
-    expect(screen.getByTestId('gather-note')).toHaveTextContent('Donnée provisoire')
-    expect(screen.getByTestId('gather-note')).toHaveTextContent('à confirmer avec le wiki')
-    expect(within(screen.getByTestId('gather-note')).getAllByRole('link')).toHaveLength(3)
-    expect(screen.getByRole('button', { name: '🍎 Fruits' })).toHaveAttribute('aria-pressed', 'true')
-    expect(within(screen.getByTestId('active-filters')).getByRole('button', { name: 'Retirer : Collecte : 🍎 Fruits' })).toBeInTheDocument()
-
-    // Capacité non renseignée : espèces non couvertes + variante contradictoire
-    await user.click(screen.getByRole('button', { name: '❔ Non renseignée' }))
-    const unknownCount = CRITTER_VARIANTS.filter((v) => gatherOf(v) === undefined).length
-    expect(unknownCount).toBeGreaterThan(0)
-    expect(rows()).toHaveLength(unknownCount)
-    expect(screen.getByTestId('gather-note')).toHaveTextContent('Non renseignée')
+    await user.click(screen.getByRole('button', { name: '⛏️ Extraction' }))
+    expect(rowNames().sort()).toEqual(['Raton laveur noir', 'Raton laveur bleu', 'Raton laveur classique', 'Red Raccoon', 'White Raccoon'].sort())
+    expect(screen.getByTestId('gather-note')).toHaveTextContent('D’après les fiches du wiki')
+    expect(within(screen.getByTestId('gather-note')).getAllByRole('link')).toHaveLength(4)
+    expect(screen.getByRole('button', { name: '⛏️ Extraction' })).toHaveAttribute('aria-pressed', 'true')
+    expect(within(screen.getByTestId('active-filters')).getByRole('button', { name: 'Retirer : Collecte : ⛏️ Extraction' })).toBeInTheDocument()
 
     // Combinaison avec la recherche, puis retour à l'affichage complet
-    await user.click(screen.getByRole('button', { name: '🍎 Fruits' }))
     await user.type(screen.getByLabelText('Rechercher un animal'), 'renard')
     expect(screen.getByText('Aucun animal ne correspond.')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Tout afficher' }))
-    expect(rows()).toHaveLength(90)
+    expect(rows()).toHaveLength(105)
     expect(screen.getByLabelText('Rechercher un animal')).toHaveValue('')
     expect(screen.queryByTestId('active-filters')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Toutes' })).toHaveAttribute('aria-pressed', 'true')
@@ -122,12 +115,13 @@ describe('Animaux : tri, filtre par capacité de collecte et niveau du compagnon
     render(<App />)
     await go('#/collection/animaux')
     await screen.findByRole('heading', { name: 'Animaux' })
-    await user.click(screen.getByRole('button', { name: '🐟 Poissons' }))
-    const expected = CRITTER_VARIANTS.filter((v) => gatherOf(v) === 'fish').map((v) => v.species)
-    expect(new Set(expected)).toEqual(new Set(['fox', 'crocodile']))
+    await user.click(screen.getByRole('button', { name: '🎣 Pêche' }))
+    const expected = CRITTER_VARIANTS.filter((v) => gatherOf(v) === 'fishing').map((v) => v.species)
+    expect(new Set(expected)).toEqual(new Set(['fox', 'crocodile', 'sea-turtle', 'axolotl']))
     expect(rows()).toHaveLength(expected.length)
     expect(screen.getByTestId('biome-glade-of-trust')).toBeInTheDocument() // les crocodiles
     expect(screen.getByTestId('biome-frosted-heights')).toBeInTheDocument() // les renards
+    expect(screen.getByTestId('biome-kingdom-of-oublie')).toBeInTheDocument() // les axolotls
     expect(screen.queryByTestId('biome-plaza')).not.toBeInTheDocument()
   })
 
@@ -202,25 +196,25 @@ describe('Animaux : tri, filtre par capacité de collecte et niveau du compagnon
     expect(await screen.findByTestId('critter-level')).toHaveTextContent('❤️ 2/5')
   })
 
-  it('fiche : capacité de collecte avec sa source, « non renseigné » sans rien supposer', async () => {
+  it('fiche : capacité de collecte avec ses sources (wiki puis guides)', async () => {
     const user = userEvent.setup()
     await seed()
     render(<App />)
     await go('#/collection/animaux')
     await user.click(await screen.findByRole('button', { name: /^Écureuil classique/ }))
     let sheet = screen.getByRole('dialog', { name: 'Écureuil classique' })
-    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('🍎 Fruits')
-    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('Donnée provisoire, d’après des guides de jeu')
-    // Les sources sont accessibles : un lien par guide
+    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('🧺 Cueillette')
+    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('D’après la fiche du wiki')
+    // Les sources sont accessibles : le wiki, puis un lien par guide
     const links = within(within(sheet).getByTestId('gathering-sources')).getAllByRole('link')
-    expect(links.map((l) => l.textContent)).toEqual(['Destructoid (31/10/2025)', 'GameGrin (22/06/2025)', 'guide Steam (08/2025)'])
+    expect(links.map((l) => l.textContent)).toEqual(['fiches du wiki (06/12/2026)', 'Destructoid (31/10/2025)', 'GameGrin (22/06/2025)', 'guide Steam (08/2025)'])
     for (const l of links) expect(l).toHaveAttribute('href', expect.stringContaining('https://'))
     await user.keyboard('{Escape}')
 
+    // Hérisson : non couvert par les guides, documenté par le wiki
     await user.click(screen.getByRole('button', { name: /^Hérisson classique/ }))
     sheet = screen.getByRole('dialog', { name: 'Hérisson classique' })
-    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('non renseigné')
-    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('rien n’est supposé')
+    expect(within(sheet).getByTestId('critter-gather')).toHaveTextContent('🧺 Cueillette')
   })
 
   it('vue « À nourrir aujourd’hui » : pas de tri, mais le filtre de capacité reste disponible', async () => {

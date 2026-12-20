@@ -12,7 +12,7 @@ async function go(hash: string) {
 }
 
 const settle = () => new Promise((r) => setTimeout(r, 60))
-const ALL = { eternity: true, storybook: true, wishblossom: true, honeyglow: true }
+const ALL = { eternity: true, storybook: true, wishblossom: true, honeyglow: true, keepsake: true }
 /** État de départ : toutes les extensions choisies (par défaut, seul le jeu de base est affiché). */
 const seedAllExtensions = (progress: object = {}) => commit({ set: [['critters', { owned: ALL, configured: true, progress }]] })
 /** Configuration initiale par l'interface : « Tout sélectionner » puis « Valider ». */
@@ -45,9 +45,9 @@ describe('Collection et Pets Tracker', () => {
     expect(await screen.findByRole('heading', { name: 'Collection' })).toBeInTheDocument()
     const list = screen.getByRole('list', { name: 'Sections de la collection' })
     const links = within(list).getAllByRole('link')
-    expect(links.map((l) => l.getAttribute('href'))).toEqual(['#/collection/animaux', '#/collection/puzzles', '#/collection/recettes'])
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['#/collection/animaux', '#/collection/puzzles', '#/collection/recettes', '#/collection/souvenirs', '#/collection/compagnons'])
     expect(within(list).queryByText('À venir')).toBeNull()
-    expect(screen.getByTestId('recipes-card-progress')).toHaveTextContent('0 connue sur 480')
+    expect(screen.getByTestId('recipes-card-progress')).toHaveTextContent('0 connue sur 517')
     expect(screen.getByTestId('puzzles-progress')).toHaveTextContent('0 terminé sur 39')
     // Rien n'est supposé : tant que les extensions ne sont pas choisies, seul le jeu de base est compté
     expect(screen.getByTestId('critters-progress')).toHaveTextContent('0 obtenu sur 41')
@@ -62,7 +62,7 @@ describe('Collection et Pets Tracker', () => {
     expect(await screen.findByRole('heading', { name: 'Animaux' })).toBeInTheDocument()
     expect(rows()).toHaveLength(41) // jeu de base seul tant que les extensions ne sont pas choisies
     await selectAllExtensions(user)
-    expect(rows()).toHaveLength(90)
+    expect(rows()).toHaveLength(105)
 
     // Nom français du wiki, sans badge ; sans nom français : nom anglais + « À confirmer »
     const meadow = within(screen.getByTestId('biome-peaceful-meadow'))
@@ -198,7 +198,7 @@ describe('Collection et Pets Tracker', () => {
     // Jeu de base activé et verrouillé ; aucune extension cochée d'office
     expect(within(setup).getByRole('checkbox', { name: 'Jeu de base (toujours inclus)' })).toBeChecked()
     expect(within(setup).getByRole('checkbox', { name: 'Jeu de base (toujours inclus)' })).toBeDisabled()
-    for (const name of [/Éternité/, /Vallon des contes/, /Wishblossom/, /Honeyglow/]) expect(within(setup).getByRole('checkbox', { name })).not.toBeChecked()
+    for (const name of [/Éternité/, /Vallon des contes/, /Wishblossom/, /Honeyglow/, /Keepsake/]) expect(within(setup).getByRole('checkbox', { name })).not.toBeChecked()
     expect(screen.queryByText('Capybara classique')).not.toBeInTheDocument()
     expect(screen.queryByText(/Mes extensions \(/)).not.toBeInTheDocument() // pas encore de panneau de modification
     expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 41')
@@ -219,19 +219,19 @@ describe('Collection et Pets Tracker', () => {
     expect(screen.getByText('Capybara classique')).toBeInTheDocument()
     expect(screen.queryByText('Oie noire')).not.toBeInTheDocument() // Wishblossom non choisie
     expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 59')
-    expect(screen.getByText('Mes extensions (1/4)')).toBeInTheDocument()
+    expect(screen.getByText('Mes extensions (1/5)')).toBeInTheDocument()
 
     // Modifiable plus tard : « Tout sélectionner », puis décocher une extension
-    await user.click(screen.getByText('Mes extensions (1/4)'))
+    await user.click(screen.getByText('Mes extensions (1/5)'))
     await user.click(screen.getByRole('button', { name: 'Tout sélectionner' }))
-    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 90')
+    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 105')
     await user.click(screen.getByRole('checkbox', { name: 'L’Île de l’Éternité' }))
     expect(screen.queryByText('Capybara classique')).not.toBeInTheDocument()
     expect(screen.queryByTestId('biome-wild-tangle')).not.toBeInTheDocument()
-    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 72')
-    expect(screen.getByText('Mes extensions (3/4)')).toBeInTheDocument()
+    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 87')
+    expect(screen.getByText('Mes extensions (4/5)')).toBeInTheDocument()
     await settle()
-    expect(await loadCritters()).toMatchObject({ configured: true, owned: { eternity: false, storybook: true, wishblossom: true, honeyglow: true } })
+    expect(await loadCritters()).toMatchObject({ configured: true, owned: { eternity: false, storybook: true, wishblossom: true, honeyglow: true, keepsake: true } })
   })
 
   it('jeu de base seulement : un choix valide, qui ferme la configuration', async () => {
@@ -240,10 +240,46 @@ describe('Collection et Pets Tracker', () => {
     await go('#/collection/animaux')
     await user.click(within(await screen.findByTestId('extensions-setup')).getByRole('button', { name: 'Valider : jeu de base seulement' }))
     expect(screen.queryByTestId('extensions-setup')).not.toBeInTheDocument()
-    expect(screen.getByText('Mes extensions (0/4)')).toBeInTheDocument()
+    expect(screen.getByText('Mes extensions (0/5)')).toBeInTheDocument()
     expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 41')
     await settle()
-    expect(await loadCritters()).toMatchObject({ configured: true, owned: { eternity: false, storybook: false, wishblossom: false, honeyglow: false } })
+    expect(await loadCritters()).toMatchObject({ configured: true, owned: { eternity: false, storybook: false, wishblossom: false, honeyglow: false, keepsake: false } })
+  })
+
+  it('nouvelle extension après la configuration : signalée, jamais supposée possédée', async () => {
+    const user = userEvent.setup()
+    // Configuration faite avec une version qui ne connaissait que 4 extensions
+    await commit({ set: [['critters', { owned: { eternity: true, storybook: true, wishblossom: true, honeyglow: true }, configured: true, progress: {} }]] })
+    render(<App />)
+    await go('#/collection/animaux')
+    expect(await screen.findByTestId('new-extensions')).toHaveTextContent('The Keepsake Sea')
+    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 90')
+    expect(screen.queryByText('Toucan ensoleillé')).not.toBeInTheDocument()
+    // La cocher : ses animaux apparaissent et le rappel disparaît
+    await user.click(screen.getByRole('checkbox', { name: 'The Keepsake Sea' }))
+    expect(screen.queryByTestId('new-extensions')).not.toBeInTheDocument()
+    expect(screen.getByTestId('critters-obtained')).toHaveTextContent('0 obtenu sur 105')
+    expect(screen.getByText('Toucan ensoleillé')).toBeInTheDocument()
+    await settle()
+    expect((await loadCritters()).owned).toMatchObject({ keepsake: true, eternity: true })
+  })
+
+  it('recherche par aliment et aliment préféré affiché dans la liste et la fiche', async () => {
+    const user = userEvent.setup()
+    await seedAllExtensions()
+    render(<App />)
+    await go('#/collection/animaux')
+    await user.type(await screen.findByLabelText('Rechercher un animal'), 'lychee')
+    expect(rows()).toHaveLength(5) // les 5 toucans (préféré : Lychee)
+    expect(screen.getAllByTestId('critter-favorite')[0]).toHaveTextContent('Lychee')
+    await user.clear(screen.getByLabelText('Rechercher un animal'))
+    await user.type(screen.getByLabelText('Rechercher un animal'), 'cacahuete')
+    expect(rows()).toHaveLength(5) // les 5 écureuils (Cacahuète, sans accent dans la recherche)
+    await user.click(screen.getByRole('button', { name: /^Écureuil classique/ }))
+    const food = await screen.findByTestId('critter-food')
+    expect(food).toHaveTextContent('Préférée : Cacahuète')
+    expect(food).toHaveTextContent('Appréciée : N’importe quel fruit')
+    expect(food).toHaveTextContent('Tout autre aliment est refusé')
   })
 
   it('les extensions non possédées ne comptent jamais dans la ligne du jour', async () => {

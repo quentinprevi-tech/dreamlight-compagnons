@@ -2,7 +2,8 @@
 """
 Génère le catalogue des recettes à partir des données sources figées dans scripts/data :
 
-- wiki-cooking.txt  : catalogue MAÎTRE (480 recettes, extrait du wiki le 2026-11-09, format compact)
+- wiki-cooking.txt  : catalogue MAÎTRE (517 recettes : 480 extraites du wiki le 2026-11-09, puis les 37 de The Keepsake Sea
+                      ajoutées le 2026-12-20 depuis leurs fiches ; format compact)
 - gamosaurus.json   : 453 entrées (noms français, ingrédients, énergie, prix)
 - gameblog.json     : 215 entrées (noms français, ingrédients, prix minimal)
 - wiki-pages.txt    : une ligne par recette (même ordre) relevée sur la FICHE de chaque recette du wiki :
@@ -28,7 +29,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / 'scripts' / 'data'
 OUT = ROOT / 'src' / 'features' / 'recipes'
-VERIFIED = '2026-11-09'
+VERIFIED = '2026-12-20'  # date de la dernière relève ; les 480 premières recettes datent du 2026-11-09, les 37 de The Keepsake Sea du 2026-12-20
+BASE_RECIPES = 480  # sources françaises (guides) et contrôles par échantillon : établis sur ces 480 recettes seulement
+TOTAL = 517
 
 
 def norm(s: str) -> str:
@@ -51,7 +54,7 @@ GUIDE_GROUP = {
 }
 TYPE_CODE = {'appetizer': 'a', 'entree': 'e', 'dessert': 'd'}
 TYPE_NAME = {'a': 'appetizer', 'e': 'entree', 'd': 'dessert'}
-COL_NAME = {'b': 'base', 'r': 'eternity', 's': 'storybook', 'w': 'wishblossom', 'h': 'honeyglow'}
+COL_NAME = {'b': 'base', 'r': 'eternity', 's': 'storybook', 'w': 'wishblossom', 'h': 'honeyglow', 'k': 'keepsake'}
 
 # ---------------------------------------------------------------- wiki (catalogue maître)
 raw = (DATA / 'wiki-cooking.txt').read_text(encoding='utf-8').split('\n')
@@ -82,13 +85,13 @@ for x in rows:
             slots.append(slot)
     en = x[1]
     W.append({'en': en, 'id': slugify(en), 'type': x[2], 'stars': int(x[3]), 'energy': int(x[4]), 'price': int(x[5]), 'col': x[6], 'slots': slots})
-assert len(W) == 480, f'{len(W)} recettes au lieu de 480'
-assert len({w['id'] for w in W}) == 480, 'identifiants de recettes en double'
+assert len(W) == TOTAL, f'{len(W)} recettes au lieu de {TOTAL}'
+assert len({w['id'] for w in W}) == TOTAL, 'identifiants de recettes en double'
 
 # ---------------------------------------------------------------- fiches individuelles du wiki (contrôle + minima)
 PAGES = [l.split('|') for l in (DATA / 'wiki-pages.txt').read_text(encoding='utf-8').splitlines() if l]
-assert len(PAGES) == 480, len(PAGES)
-PAGE_COL = {'d': 'b', 'e': 'r', 's': 's', 'w': 'w', 'h': 'h'}
+assert len(PAGES) == TOTAL, len(PAGES)
+PAGE_COL = {'d': 'b', 'e': 'r', 's': 's', 'w': 'w', 'h': 'h', 'k': 'k'}
 for w, (tc, sell, en) in zip(W, PAGES):
     got = (tc[0], PAGE_COL[tc[1]], int(sell.rstrip('+')), int(en.rstrip('+')))
     assert got == (w['type'], w['col'], w['price'], w['energy']), f'{w["en"]} : tableau et fiche du wiki divergent {got}'
@@ -355,10 +358,10 @@ for r in recipes:
 
 # ---------------------------------------------------------------- contrôles d'intégrité (le script échoue sinon)
 ing_ids = {r['id'] for r in ing_records}
-assert len(recipes) == 480 and len({r['id'] for r in recipes}) == 480
+assert len(recipes) == TOTAL and len({r['id'] for r in recipes}) == TOTAL
 cnt = Counter((r['collection'], r['type']) for r in recipes)
 col = Counter(r['collection'] for r in recipes)
-assert col == {'base': 219, 'eternity': 117, 'storybook': 96, 'wishblossom': 36, 'honeyglow': 12}, col
+assert col == {'base': 219, 'eternity': 117, 'storybook': 96, 'wishblossom': 36, 'honeyglow': 12, 'keepsake': 37}, col
 for r in recipes:
     assert 1 <= len(r['slots']) <= 5, r['id']
     assert all(s['q'] >= 1 for s in r['slots'])
@@ -389,36 +392,36 @@ gc = Counter(g_status.values())
 gm_method = Counter(m for _, m in gmatch.values())
 bc = Counter(b_status.values())
 fr_c = Counter(r['frStatus'] for r in recipes)
-assert sum(gc.values()) == 453 and sum(bc.values()) == 215 and sum(fr_c.values()) == 480
+assert sum(gc.values()) == 453 and sum(bc.values()) == 215 and sum(fr_c.values()) == TOTAL
 assert len(gmatch) == 453 - gc['ambiguë'] - gc['sans candidat']
 two = [r for r in recipes if r['frStatus'] == 'two-guides']
 one_g = sum(1 for r in recipes if r['frStatus'] == 'one-guide' and r['id'] in by_w_gamo and r['id'] not in by_w_blog)
 one_b = sum(1 for r in recipes if r['frStatus'] == 'one-guide' and r['id'] in by_w_blog and r['id'] not in by_w_gamo)
 one_both_diff = sum(1 for r in recipes if r['frStatus'] == 'one-guide' and r['id'] in by_w_blog and r['id'] in by_w_gamo)
-assert len(two) + one_g + one_b + one_both_diff + fr_c['en-only'] == 480
+assert len(two) + one_g + one_b + one_both_diff + fr_c['en-only'] == TOTAL
 by_col = defaultdict(Counter)
 for r in recipes:
     by_col[r['collection']][r['frStatus']] += 1
 ing_c = Counter(r['frStatus'] for r in ing_records)
 vs = Counter((r['energy']['s'], r['sell']['s']) for r in recipes)
 kinds = Counter((r['energy']['k'], r['sell']['k']) for r in recipes)
-assert sum(kinds.values()) == 480
+assert sum(kinds.values()) == TOTAL
 choice = sum(1 for r in recipes if any(s['k'] == 'c' for s in r['slots']))
 
 lines = [
     '# Rapport de génération du catalogue des recettes',
     '',
-    f'Données figées le {VERIFIED}. Généré par `scripts/build-recipes.py` (ne pas éditer à la main).',
+    f'Données : 480 recettes figées le 2026-11-09, 37 recettes de The Keepsake Sea relevées le 2026-12-20 (dernière relève : {VERIFIED}). Généré par `scripts/build-recipes.py` (ne pas éditer à la main).',
     '',
     '## Périmètre des contrôles (à lire avant de se fier aux données)',
-    "- **Contrôlé sur les 480 fiches individuelles du wiki** (`wiki-pages.txt`, comparée au tableau maître par ce script, 0 écart exigé) : type, collection, prix de vente, énergie et statut minimum / exact. Ces deux transcriptions sont conservées dans le dépôt ; leur fidélité au wiki en ligne n'est pas rejouée par le script.",
-    "- **Contrôlé sur un échantillon de 30 recettes seulement** (6 par extension, dont 3 avec choix et 3 sans, comparées à leur fiche) : les ingrédients (29 identiques sur 30 ; écart connu : Plain Snow Cones, traité par une note), ainsi que les noms français et les valeurs des guides pour cet échantillon. Cet échantillon n'est PAS une validation des ingrédients des 480 recettes.",
+    "- **Contrôlé sur les 517 fiches individuelles du wiki** (`wiki-pages.txt`, comparée au tableau maître par ce script, 0 écart exigé) : type, collection, prix de vente, énergie et statut minimum / exact. Ces deux transcriptions sont conservées dans le dépôt ; leur fidélité au wiki en ligne n'est pas rejouée par le script.",
+    "- **Contrôlé sur un échantillon de 30 recettes seulement** (6 par extension, dont 3 avec choix et 3 sans, comparées à leur fiche) : les ingrédients (29 identiques sur 30 ; écart connu : Plain Snow Cones, traité par une note), ainsi que les noms français et les valeurs des guides pour cet échantillon. Cet échantillon n'est PAS une validation des ingrédients des 480 premières recettes. Les 37 recettes de The Keepsake Sea ont été saisies depuis leurs fiches (type, étoiles, énergie, prix, ingrédients) : aucune confrontation avec un guide français n'existe pour elles, leurs noms restent en anglais « À confirmer ».",
     "- **Ingrédients des autres recettes : non contrôlés individuellement.** L'appariement avec les guides utilise les ingrédients comme critère : il ne constitue donc pas une validation indépendante.",
     "- La liste exacte des 30 recettes de l'échantillon n'est pas conservée dans le dépôt : ce contrôle n'est pas rejouable à l'identique.",
     "- Rien n'a été vérifié en jeu : noms français, valeurs et compositions restent ceux des sources consultées (wiki, guides).",
     '',
     '## Catalogue maître (wiki)',
-    f'- Recettes : {len(recipes)} (base {col["base"]}, A Rift in Time {col["eternity"]}, Storybook Vale {col["storybook"]}, Wishblossom Ranch {col["wishblossom"]}, Honeyglow Woods {col["honeyglow"]}).',
+    f'- Recettes : {len(recipes)} (base {col["base"]}, A Rift in Time {col["eternity"]}, Storybook Vale {col["storybook"]}, Wishblossom Ranch {col["wishblossom"]}, Honeyglow Woods {col["honeyglow"]}, The Keepsake Sea {col["keepsake"]}).',
     f'- Ingrédients : {len(ing_records)} ; groupes « au choix » : {len(group_records)} ; recettes avec au moins un choix : {choice}.',
     '',
     '## Gamosaurus : 453 entrées classées sans perte',
@@ -431,16 +434,16 @@ lines = [
     '## Gameblog : 215 entrées classées sans perte',
     f'- Rapprochées : {bc["rapprochée"]} ; ambiguës : {bc["ambiguë"]} ; sans candidat : {bc["sans candidat"]} ; total {sum(bc.values())} / 215',
     '',
-    '## Noms français des 480 recettes',
+    '## Noms français des 517 recettes',
     f'- Présent dans deux guides (même nom, sans prétendre à deux vérifications indépendantes) : {len(two)}',
     f'- Présent dans un seul guide : {fr_c["one-guide"]} (Gamosaurus seul {one_g}, Gameblog seul {one_b}, deux guides aux noms différents {one_both_diff})',
     f'- Anglais « À confirmer » : {fr_c["en-only"]}',
-    f'- Total : {sum(fr_c.values())} / 480',
+    f'- Total : {sum(fr_c.values())} / {TOTAL}',
     '',
     '| Collection | Deux guides | Un guide | Anglais |',
     '|---|---|---|---|',
 ]
-for c in ('base', 'eternity', 'storybook', 'wishblossom', 'honeyglow'):
+for c in ('base', 'eternity', 'storybook', 'wishblossom', 'honeyglow', 'keepsake'):
     lines.append(f'| {c} | {by_col[c]["two-guides"]} | {by_col[c]["one-guide"]} | {by_col[c]["en-only"]} |')
 lines += [
     '',

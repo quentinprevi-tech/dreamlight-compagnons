@@ -1,7 +1,7 @@
 #I
-Herring;Lemon;Onion;Garlic;Bell_Pepper;Egg;Cheese;Wheat;Milk;Chili_Pepper;Chrysanthemum_Tea_Leaves;Blueberry;Coffee_Bean;Potato;Carrot;Cucumber;Mushroom;Zucchini;Dreamlight_Fruit;Sugarcane;Slush_Ice;Eggplant;Canola;Tomato;Lettuce;Asparagus;Bamboo;Broccoli;Cabbage;Celery;Corn;Flute_Root;Pumpkin;Seaweed;Spinach;Turnip;Yam;Jasmine_Tea_Leaves;Cocoa_Bean;Okra;Oolong_Tea_Leaves;Raspberry;Oyster;Mint;Leek;Ginger;Butter;Rice;Soya;Cherry;Salmon;Apple;Carp;Basil;Shrimp;Cod;Scallop;Fugu;Here_and_There_Fish;Oregano;Lancetfish;Swordfish;Lobster;Tuna;Anglerfish;Bass;Tilapia;Peanut;White_Sturgeon;Rainbow_Trout;Perch;Sole;Bream;Kingfish;Walleye;Banana;Gooseberry;Vanilla;Coconut;Festive_Cocoa_Bean;Grapes;Pink_Marshmallow;Blue_Marshmallow;Spring_V-EGG-etable;Egg-cellent_Fruit;Wild_Spring_Egg;Agave;Pork;Brilliant_Blue_Starfish;Pretty_Pink_Starfish;Paprika;Clam;Sea_Snail;Crab;Beans;Cumin;Robot_Fish;Almonds;Majestea;Sand_Worm;Melon;Shad;Scorpion;Octopus;Cactoberries;Poultry;Cinnamon;Prisma_Shrimp;Skeleton_Fish;Venison;Ruby_Lentils;Electric_Eel;Pineapple;Cosmic_Figs;Pirarucu;Piranha;Dunebopper;Sand_Fish;Dreamango;Strawberry;Dates;Nestling_Pear;Plain_Yogurt;Ambrosia;Flyleaf_Feta;Olives;Cape_Gooseberry;Faerie_Rye;Golden_Apple;Salt_Crystal;Honeydew_Melon;Stygian_Mudskipper;Lamprey;Lightning_Spice;Elysian_Grain;Persimmon;Cauliflower;Green_Beans;Radicchio;Radish;Porcini_Mushrooms;Chia_Seeds;Spiral_Strawberries;Sour_Berries;Trumpet_Snail;Sorcerer_Hat_Hermit_Crab;Barley;Black_Pepper;Shovel_Bird_Eggs;Rhubarb;Hippocampus;Flying_Fish;Brussels_Sprout;Mussel;Koi;Oats;Sea_Grapes;Sea_Wolf;Ring_Squash;Squid;Nutmeg;Red_Alpine_Bass;Dill;Beetroot;Bonsai_Star_Fruit;Honey_Coral;Scarlet_Kale;Mountain_Whitefish;Dark_Chocolate_Coffee_Beans;Pearly_Barley;Pincushion_Peach;Tigger_Fish;Fairy_Kamut;Button_Mushroom;Red_Currants;Satin-Finned_Betta;Measuring-Tape_Snail;Jellied_Fish;Fairy_Sprinkles;Lollipop_Fruit;Truffle;Golden_Honey;Sweet_Chestnut;Acorn_Snail;Juniper_Berry;Golden_Pattypan;Plush_Fish;Parsnip;Pufflebud_Pods;Tree_Resin;Sweet_Jelly;Festive_Anglerfish;Festive_Bass;Festive_Fugu;Festive_Salmon;Catfish;Pike;Festive_Squid
+Herring;Lemon;Onion;Garlic;Bell_Pepper;Egg;Cheese;Wheat;Milk;Chili_Pepper;Chrysanthemum_Tea_Leaves;Blueberry;Coffee_Bean;Potato;Carrot;Cucumber;Mushroom;Zucchini;Dreamlight_Fruit;Sugarcane;Slush_Ice;Eggplant;Canola;Tomato;Lettuce;Asparagus;Bamboo;Broccoli;Cabbage;Celery;Corn;Flute_Root;Pumpkin;Seaweed;Spinach;Turnip;Yam;Jasmine_Tea_Leaves;Cocoa_Bean;Okra;Oolong_Tea_Leaves;Raspberry;Oyster;Mint;Leek;Ginger;Butter;Rice;Soya;Cherry;Salmon;Apple;Carp;Basil;Shrimp;Cod;Scallop;Fugu;Here_and_There_Fish;Oregano;Lancetfish;Swordfish;Lobster;Tuna;Anglerfish;Bass;Tilapia;Peanut;White_Sturgeon;Rainbow_Trout;Perch;Sole;Bream;Kingfish;Walleye;Banana;Gooseberry;Vanilla;Coconut;Festive_Cocoa_Bean;Grapes;Pink_Marshmallow;Blue_Marshmallow;Spring_V-EGG-etable;Egg-cellent_Fruit;Wild_Spring_Egg;Agave;Pork;Brilliant_Blue_Starfish;Pretty_Pink_Starfish;Paprika;Clam;Sea_Snail;Crab;Beans;Cumin;Robot_Fish;Almonds;Majestea;Sand_Worm;Melon;Shad;Scorpion;Octopus;Cactoberries;Poultry;Cinnamon;Prisma_Shrimp;Skeleton_Fish;Venison;Ruby_Lentils;Electric_Eel;Pineapple;Cosmic_Figs;Pirarucu;Piranha;Dunebopper;Sand_Fish;Dreamango;Strawberry;Dates;Nestling_Pear;Plain_Yogurt;Ambrosia;Flyleaf_Feta;Olives;Cape_Gooseberry;Faerie_Rye;Golden_Apple;Salt_Crystal;Honeydew_Melon;Stygian_Mudskipper;Lamprey;Lightning_Spice;Elysian_Grain;Persimmon;Cauliflower;Green_Beans;Radicchio;Radish;Porcini_Mushrooms;Chia_Seeds;Spiral_Strawberries;Sour_Berries;Trumpet_Snail;Sorcerer_Hat_Hermit_Crab;Barley;Black_Pepper;Shovel_Bird_Eggs;Rhubarb;Hippocampus;Flying_Fish;Brussels_Sprout;Mussel;Koi;Oats;Sea_Grapes;Sea_Wolf;Ring_Squash;Squid;Nutmeg;Red_Alpine_Bass;Dill;Beetroot;Bonsai_Star_Fruit;Honey_Coral;Scarlet_Kale;Mountain_Whitefish;Dark_Chocolate_Coffee_Beans;Pearly_Barley;Pincushion_Peach;Tigger_Fish;Fairy_Kamut;Button_Mushroom;Red_Currants;Satin-Finned_Betta;Measuring-Tape_Snail;Jellied_Fish;Fairy_Sprinkles;Lollipop_Fruit;Truffle;Golden_Honey;Sweet_Chestnut;Acorn_Snail;Juniper_Berry;Golden_Pattypan;Plush_Fish;Parsnip;Pufflebud_Pods;Tree_Resin;Sweet_Jelly;Festive_Anglerfish;Festive_Bass;Festive_Fugu;Festive_Salmon;Catfish;Pike;Festive_Squid;Anchovy;Mini-Kraken;Igloo_Crab;Jellyfish;Mango_Wrasse;Unicorn_Fish;Luminous_Hibiscus;Lychee;Dreamlight_Avocado;Sweet_Heart_of_Palm;Electric_Eel_Kelp;Sherbet_Cane_Straw;Candy_Corn;Mapleberry;Gummy_Bean;Pomegranate;Mermaid_Gourd;Twilight_Taro;Magical_Ivy
 #G
-28,4c,15,35,3b,1f,3d,3r,23,b,3c,1,4u,2w,c,4q,4k,i,3z,2p,1d,26,3a,24,3y,3i,4o,2s,3k,4z,3m,45,34,54,58,52/7,42,4p,1b,3j,4b,4s,3q/3x,2c,2d,3h,2m,1c,3g,44,m,3e,2b,32,6,1a,1v,5,8,2u,2r/5b,5c,5d,5e,1t,4n,39,1j,4a,1x,47,2t,0,4d,1y,1r,4w,30,1e,1z,20,1g,21,4v,5f,38,1u,36,2o,1o,1p,4h,5g,1l,4x,33,22,1w,37,1s,3o,3n,1m,53,56,5a/2f,2x,31,59/5h,2j,16,1k,40,49,2k,2v,1i,4f,2l,46,41,2g,2h,1q,2z/3l,a,11,14,2y,2q,4i,4g,1h,3,19,17,1n,2i,4t,3p,4y,43,50/j,2e,12,2a,29,25,4l/o,u,x,4j,n,3s,4m,48,g,4,10,4e,y,e,2m,h,3w,t,9,q,v,13,d,3u,p,3v,r,32,f,2,z,3t,s,l,18,w,57,55/k
+28,4c,15,35,3b,1f,3d,3r,23,b,3c,1,4u,2w,c,4q,4k,i,3z,2p,1d,26,3a,24,3y,3i,4o,2s,3k,4z,3m,45,34,54,58,52,5p,5v,5x/7,42,4p,1b,3j,4b,4s,3q,5t/3x,2c,2d,3h,2m,1c,3g,44,m,3e,2b,32,6,1a,1v,5,8,2u,2r/5b,5c,5d,5e,1t,4n,39,1j,4a,1x,47,2t,0,4d,1y,1r,4w,30,1e,1z,20,1g,21,4v,5f,38,1u,36,2o,1o,1p,4h,5g,1l,4x,33,22,1w,37,1s,3o,3n,1m,53,56,5a,5i,5j,5k,5l,5m,5n/2f,2x,31,59/5h,2j,16,1k,40,49,2k,2v,1i,4f,2l,46,41,2g,2h,1q,2z/3l,a,11,14,2y,2q,4i,4g,1h,3,19,17,1n,2i,4t,3p,4y,43,50,5o,60/j,2e,12,2a,29,25,4l/o,u,x,4j,n,3s,4m,48,g,4,10,4e,y,e,2m,h,3w,t,9,q,v,13,d,3u,p,3v,r,32,f,2,z,3t,s,l,18,w,57,55,5q,5r,5s,5u,5w,5y,5z/k
 #R
 |Arendellian Pickled Herring|a|5|1962|532|b|i0,i1,i2,i3,g6=
 |Bell Pepper Puffs|a|3|1272|606|b|i4,i5,i6
@@ -483,3 +483,40 @@ Cheshire_Cat_Tail_(2)|Cheshire Cat Tail|d|4|1655|418|b|i12,i5,i7,ij
 |Honey Macarons|d|4|3316|802|h|i51,i5a,g1=,i52
 |Honey Triffle|d|4|1567|239|h|i58,i51,i59,i54
 |Pooh's Birthday Cake|d|5|1060|112|h|i51,g7=,g2=,g0=,g1=
+|Bagna Càuda|a|3|878|322|k|i5i,i1a,g6=
+|Candied Oyster|a|2|568|221|k|i16,i5w
+|Friendly Fish Crackers|a|3|3181|1693|k|i5m,i7,g8=
+|Gourd Luck Oysters|a|3|761|665|k|i16,i5y,i60
+|Kraken's Catch|a|4|2707|1270|k|i5j,i5q,g2=,g0=
+|Luminous Hibiscus Tea|a|1|106|120|k|i5o
+|Sea Biscuit|a|3|481|169|k|i5i,i1b,i5r
+|Sweet Heart of Palm Ceviche|a|3|187|100|k|i5r,in,g6=
+|Sweet Hearty Soup|a|3|465|289|k|i5k,i5u,in
+|Sweetheart Salad|a|2|202|86|k|i5q,i5r
+|Taro Fritters|a|2|221|207|k|g1=,i5z
+|Unicorn Fish Tartare|a|1|290|72|k|i5n
+|Gourd Time Salad|e|4|403|682|k|i5y,in,g8=,i60
+|Gourd-geous Casserole|e|5|1122|876|k|i5n,i5y,g8=,i6,g6=
+|Inky Pasta|e|2|2292|1042|k|i5j,i7
+|Jellyfish Salad|e|4|3088|1648|k|i5l,in,g8=,i1c
+|Kraken Tart|e|3|3054|1168|k|i5j,i7,i5p
+|Mango Wrasse Curry Rice|e|3|3261|1786|k|i5m,i1b,g6=
+|Pirate Ship Hot Dog|e|4|347|166|k|i7,i5q,g8=,i1c
+|Sushi Ship Platter|e|5|888|338|k|i5i,g3=,i1b,i5s,i5o
+|Sweet Frozen Crab|e|4|3263|1586|k|i5k,i5l,g0=*2
+|Treasure Map Pizza|e|4|522|121|k|i5i,i7,i5q,in
+|Candy Corn Tart|d|1|146|174|k|i5u
+|Chocolate-Covered Mapleberries|d|2|1495|98|k|i5v,i12
+|Churros with Sweet Syrup|d|3|696|436|k|i7,i1a,i5w
+|Crepe Cone|d|5|1680|593|k|i5t,g1=,i5,i5v,g0=
+|Cute Cake Pops|d|4|1367|787|k|i5t,g1=,i1a,i8
+|Cute Sugar Cookies|d|2|610|380|k|i5t,i1a
+|Frosting Pudding|d|2|236|312|k|i5w*2
+|Ice Cream Sandwich|d|3|975|199|k|i5t,i7,i12
+|Mapleberry Mochi|d|3|975|306|k|i1b,i5v,i5w
+|Mermaid Milkshake|d|4|1686|446|k|i8,i5x,g0=,g7=
+|Pomegranate Dumplings|d|2|915|131|k|i1b,i5x
+|Purple Pastry|d|4|1183|328|k|g1=,i5z,i5x,g7=
+|Seashell Madeleines|d|3|976|84|k|i7,i5x,g7=
+|Stuffed Lychees|d|2|704|172|k|i5p,i5o
+|Taro Turtle Bread|d|2|221|207|k|i7,i5z

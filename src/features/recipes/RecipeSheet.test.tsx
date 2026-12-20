@@ -19,11 +19,11 @@ function show(id: string, props: Partial<Parameters<typeof RecipeSheet>[0]> = {}
 }
 
 describe('table des images d’ingrédients', () => {
-  it('couvre exactement les 198 ingrédients du catalogue, sans image partagée', () => {
+  it('couvre exactement les 217 ingrédients du catalogue, sans image partagée', () => {
     expect(Object.keys(INGREDIENT_IMAGE_PATHS).sort()).toEqual(catalog.ingredients.map((i) => i.id).sort())
     const urls = catalog.ingredients.map((i) => ingredientImageUrl(i.id))
     expect(urls.every((u) => u?.startsWith('https://dreamlightvalleywiki.com/images/'))).toBe(true)
-    expect(new Set(urls).size).toBe(198)
+    expect(new Set(urls).size).toBe(217)
   })
 
   it('le nom du fichier est celui de l’ingrédient anglais (contrôle de correspondance)', () => {

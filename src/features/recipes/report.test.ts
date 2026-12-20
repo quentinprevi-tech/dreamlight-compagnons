@@ -16,13 +16,13 @@ describe('rapport de génération', () => {
     expect(gamo).toBe(453)
     expect(report).toContain('Total : 453 / 453')
     expect(report).toContain('total 215 / 215')
-    expect(report).toContain('Total : 480 / 480')
+    expect(report).toContain('Total : 517 / 517')
   })
 
-  it('les trois statuts de noms français totalisent 480 recettes', () => {
+  it('les trois statuts de noms français totalisent 517 recettes', () => {
     const two = after('- Pr.sent dans deux guides', 0)
     const one = after('- Pr.sent dans un seul guide', 0)
     const en = after('- Anglais')
-    expect(two + one + en).toBe(480)
+    expect(two + one + en).toBe(517)
   })
 })

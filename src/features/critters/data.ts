@@ -8,7 +8,7 @@ import type { CollectionId } from '../../data/characters'
  * Les deux sources ont été recoupées variante par variante : horaires, biome, extension.
  *
  * Règles de ce fichier (aucune information n'est déduite) :
- * - 90 variantes. Le tableau du wiki compte 91 lignes : la dernière est le SECOND créneau
+ * - 90 variantes avant The Keepsake Sea. Le tableau du wiki compte 91 lignes : la dernière est le SECOND créneau
  *   de l'Oie dorée (7 h–8 h puis 19 h–20 h), pas une variante de plus.
  * - Nom français : copié de la section « Names in Other Languages » de la fiche du wiki.
  *   Absent (chaîne vide) sur 36 variantes : l'app affiche alors le nom anglais « À confirmer ».
@@ -27,8 +27,8 @@ import type { CollectionId } from '../../data/characters'
  * - Conditions qui ne sont pas des horaires : météo (Mouffette à motifs, Abeille douce bleue)
  *   et quête (les trois variantes « Toon »). L'app ne les connaît pas : ces variantes ne sont
  *   jamais comptées dans « Aujourd'hui ».
- * - Keepsake Sea (annoncée le 18/11/2026) : aucune créature sauvage listée au 09/11/2026.
- *   À vérifier APRÈS la sortie effective ; rien n'est ajouté d'après les annonces.
+ * - The Keepsake Sea (sortie le 18/11/2026) : 15 variantes (toucans, meringues, axolotls) ajoutées le
+ *   06/12/2026 d'après leurs fiches du wiki (même règles ; 105 variantes au total).
  *
  * Pour ajouter une variante : une ligne dans VARIANT_ROWS (un `id` unique qui ne change
  * plus jamais, car les suivis enregistrés y font référence), et si besoin une espèce ou un biome.
@@ -107,6 +107,10 @@ export const SPECIES: CritterSpecies[] = [
   { id: 'skunk', nameEn: 'Skunk' },
   { id: 'sweet-bee', nameEn: 'Sweet Bee' },
   { id: 'hedgehog', nameEn: 'Hedgehog', nameFr: 'Hérisson' },
+  { id: 'toucan', nameEn: 'Toucan', nameFr: 'Toucan' },
+  // « Meringue » : début commun des 5 noms français de variantes (règle de ce fichier), non vérifié en jeu.
+  { id: 'meringuin', nameEn: 'Meringuin', nameFr: 'Meringue' },
+  { id: 'axolotl', nameEn: 'Axolotl', nameFr: 'Axolotl' },
 ]
 
 /** Biomes, dans l'ordre d'affichage (jeu de base d'abord, puis chaque extension). */
@@ -129,6 +133,9 @@ export const BIOMES: CritterBiome[] = [
   { id: 'glamour-gulch', nameEn: 'Glamour Gulch', collection: 'wishblossom' },
   { id: 'pixie-acres', nameEn: 'Pixie Acres', collection: 'wishblossom' },
   { id: 'honeyglow-woods', nameEn: 'Honeyglow Woods', collection: 'honeyglow' },
+  { id: 'shipwreck-shores', nameEn: 'Shipwreck Shores', collection: 'keepsake' },
+  { id: 'candy-cove', nameEn: 'Candy Cove', collection: 'keepsake' },
+  { id: 'kingdom-of-oublie', nameEn: 'Kingdom of Oublié', collection: 'keepsake' },
 ]
 
 /** Explications des horaires contradictoires (clé = id de la variante). */
@@ -231,6 +238,23 @@ const VARIANT_ROWS: Row[] = [
   ['green-hedgehog', 'Green Hedgehog', 'Hérisson vert', 'hedgehog', 'honeyglow-woods', 'Gloommeadow', '', '0-12/0-12/0-12/0-12/0-12/0-12/0-12', ''],
   ['orange-hedgehog', 'Orange Hedgehog', 'Hérisson orange', 'hedgehog', 'honeyglow-woods', 'Nectar Apiary', '', '12-24/-/-/12-24/-/-/12-24', ''],
   ['yellow-hedgehog', 'Yellow Hedgehog', 'Hérisson jaune', 'hedgehog', 'honeyglow-woods', 'Braveheart Grove', '', '12-24/12-24/12-24/12-24/12-24/12-24/12-24', ''],
+  // The Keepsake Sea (sortie le 18/11/2026) : fiches du wiki relevées le 06/12/2026. Le texte de ces fiches dit
+  // « must be fed N times » (sans « a minimum of ») : nombre exact.
+  ['cloud-toucan', 'Cloud Toucan', 'Toucan nuageux', 'toucan', 'shipwreck-shores', 'Peddler\'s Post', '1', '12-24/12-24/12-24/12-24/12-24/12-24/12-24', ''],
+  ['jungle-toucan', 'Jungle Toucan', 'Toucan de la jungle', 'toucan', 'shipwreck-shores', 'Galleon Gulf', '1', '12-24/-/-/12-24/-/-/12-24', ''],
+  ['sea-toucan', 'Sea Toucan', 'Toucan marin', 'toucan', 'shipwreck-shores', 'Galleon Gulf', '1', '0-12/-/-/0-12/-/-/0-12', ''],
+  ['shade-toucan', 'Shade Toucan', 'Toucan ombrageux', 'toucan', 'shipwreck-shores', 'Barnacle Bay', '1', '0-24/0-24/0-24/0-24/0-24/0-24/0-24', ''],
+  ['sun-toucan', 'Sun Toucan', 'Toucan ensoleillé', 'toucan', 'shipwreck-shores', 'Infernal Fortress', '1', '0-12/0-12/0-12/0-12/0-12/0-12/0-12', ''],
+  ['cherry-soda-meringuin', 'Cherry Soda Meringuin', 'Meringue au soda à la cerise', 'meringuin', 'candy-cove', 'Peppermint Plaza', '2', '0-12/0-12/0-12/0-12/0-12/0-12/0-12', ''],
+  ['frosted-blueberry-meringuin', 'Frosted Blueberry Meringuin', 'Meringue à la framboise bleue glacée', 'meringuin', 'candy-cove', 'Sweetwater Wharf', '2', '12-24/-/-/12-24/-/-/12-24', ''],
+  ['orange-cream-meringuin', 'Orange Cream Meringuin', 'Meringue à la crème à l\'orange', 'meringuin', 'candy-cove', 'Sweetwater Wharf', '2', '0-12/-/-/0-12/-/-/0-12', ''],
+  ['raspberry-sherbet-meringuin', 'Raspberry Sherbet Meringuin', 'Meringue au sorbet à la framboise', 'meringuin', 'candy-cove', 'Shortcake Summit', '2', '12-24/12-24/12-24/12-24/12-24/12-24/12-24', ''],
+  ['salted-licorice-meringuin', 'Salted Licorice Meringuin', 'Meringue à la réglisse salée', 'meringuin', 'candy-cove', 'Frosted Fjord', '2', '0-24/0-24/0-24/0-24/0-24/0-24/0-24', ''],
+  ['amethyst-axolotl', 'Amethyst Axolotl', 'Axolotl améthyste', 'axolotl', 'kingdom-of-oublie', 'Saltwater Square', '3', '0-12/0-12/0-12/0-12/0-12/0-12/0-12', ''],
+  ['aquamarine-axolotl', 'Aquamarine Axolotl', 'Axolotl aigue-marine', 'axolotl', 'kingdom-of-oublie', 'Forgotten Lagoon', '3', '12-24/-/-/12-24/-/-/12-24', ''],
+  ['onyx-axolotl', 'Onyx Axolotl', 'Axolotl onyx', 'axolotl', 'kingdom-of-oublie', 'Forgotten Lagoon', '3', '0-12/-/-/0-12/-/-/0-12', ''],
+  ['rose-quartz-axolotl', 'Rose Quartz Axolotl', 'Axolotl quartz rose', 'axolotl', 'kingdom-of-oublie', 'Coral Coast', '3', '0-24/0-24/0-24/0-24/0-24/0-24/0-24', ''],
+  ['tourmaline-axolotl', 'Tourmaline Axolotl', 'Axolotl tourmaline', 'axolotl', 'kingdom-of-oublie', 'Grand Garden', '3', '12-24/12-24/12-24/12-24/12-24/12-24/12-24', ''],
 ]
 
 function parseWeek(week: string): TimeWindow[][] {
@@ -286,7 +310,7 @@ export function isBiomeId(id: unknown): id is string {
 }
 
 /** Extensions payantes qui ajoutent des créatures (l'utilisatrice indique celles qu'elle possède). */
-export const CRITTER_DLC: CollectionId[] = ['eternity', 'storybook', 'wishblossom', 'honeyglow']
+export const CRITTER_DLC: CollectionId[] = ['eternity', 'storybook', 'wishblossom', 'honeyglow', 'keepsake']
 
 /** Textes des conditions qui ne sont pas des horaires (traduction libre du wiki, sans nom officiel). */
 export const CONDITION_TEXT: Record<ConditionKind, string> = {

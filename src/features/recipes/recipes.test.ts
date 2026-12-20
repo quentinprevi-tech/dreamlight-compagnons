@@ -19,10 +19,10 @@ const recipe = (id: string) => {
 }
 const NOW = new Date('2026-11-09T12:00:00Z')
 
-describe('catalogue : contrôles d’intégrité des 480 recettes', () => {
-  it('480 recettes à identifiants uniques, identiques à l’index léger', () => {
-    expect(catalog.recipes).toHaveLength(480)
-    expect(new Set(catalog.recipes.map((r) => r.id)).size).toBe(480)
+describe('catalogue : contrôles d’intégrité des 517 recettes', () => {
+  it('517 recettes à identifiants uniques, identiques à l’index léger', () => {
+    expect(catalog.recipes).toHaveLength(517)
+    expect(new Set(catalog.recipes.map((r) => r.id)).size).toBe(517)
     expect(catalog.recipes.map((r) => r.id)).toEqual([...RECIPE_IDS])
     expect(catalog.ingredients.map((i) => i.id)).toEqual([...INGREDIENT_IDS])
     expect(new Set(INGREDIENT_IDS).size).toBe(INGREDIENT_IDS.length)
@@ -37,8 +37,29 @@ describe('catalogue : contrôles d’intégrité des 480 recettes', () => {
     expect(split('storybook')).toEqual([16, 58, 22])
     expect(split('wishblossom')).toEqual([6, 20, 10])
     expect(split('honeyglow')).toEqual([4, 4, 4])
-    expect(count((r) => r.collection !== 'base')).toBe(261)
+    expect(split('keepsake')).toEqual([12, 10, 15])
+    expect(count((r) => r.collection !== 'base')).toBe(298)
     expect(new Set(catalog.recipes.map((r) => r.stars))).toEqual(new Set([1, 2, 3, 4, 5]))
+  })
+
+  it('The Keepsake Sea : 37 recettes du wiki, quantités et groupes exacts, noms anglais « À confirmer »', () => {
+    const keepsake = catalog.recipes.filter((r) => r.collection === 'keepsake')
+    expect(keepsake).toHaveLength(37)
+    expect(keepsake.every((r) => r.frStatus === 'en-only' && r.fr === null)).toBe(true)
+    expect(recipe('frosting-pudding').slots).toEqual([{ k: 'f', i: 'gummy-bean', q: 2 }])
+    expect(recipe('sweet-frozen-crab').slots).toEqual([
+      { k: 'f', i: 'igloo-crab', q: 1 },
+      { k: 'f', i: 'jellyfish', q: 1 },
+      { k: 'c', g: 'fruit', q: 2 },
+    ])
+    // prix du wiki (338), pas celui d'un guide de joueurs (377) ; minimum comme toutes les recettes
+    expect(recipe('sushi-ship-platter')).toMatchObject({ stars: 5, type: 'entree', sell: { v: 338, k: 'min' }, energy: { v: 888 } })
+    expect(recipe('sushi-ship-platter').slots).toHaveLength(5)
+    // les nouveaux ingrédients rejoignent les groupes d'après les catégories du wiki
+    expect(catalog.groupsOfIngredient.get('anchovy')).toContain('fish')
+    expect(catalog.groupsOfIngredient.get('lychee')).toContain('fruit')
+    expect(catalog.groupsOfIngredient.get('twilight-taro')).toContain('vegetable')
+    expect(catalog.groupsOfIngredient.get('sherbet-cane-straw')).toContain('grain')
   })
 
   it('places : 1 à 5, quantités entières ≥ 1, références valides', () => {
@@ -94,7 +115,7 @@ describe('catalogue : contrôles d’intégrité des 480 recettes', () => {
 
   it('noms français : trois statuts, jamais « officiel », aucune recette retirée faute de nom', () => {
     const by = (s: string) => catalog.recipes.filter((r) => r.frStatus === s)
-    expect(by('two-guides').length + by('one-guide').length + by('en-only').length).toBe(480)
+    expect(by('two-guides').length + by('one-guide').length + by('en-only').length).toBe(517)
     for (const r of by('en-only')) expect(r.fr).toBeNull()
     for (const r of [...by('two-guides'), ...by('one-guide')]) expect(r.fr, r.id).toBeTruthy()
     expect(by('en-only').map((r) => r.collection)).toContain('honeyglow')
@@ -109,12 +130,12 @@ describe('catalogue : contrôles d’intégrité des 480 recettes', () => {
     expect(catalog.recipes.some((r) => r.energy.s === 'differs' && r.sell.s === 'agree')).toBe(true)
     expect(catalog.recipes.some((r) => r.energy.s === 'wiki-only')).toBe(true)
     for (const r of catalog.recipes) for (const v of [r.energy, r.sell]) expect((v.s === 'differs') === (v.alt !== undefined), r.id).toBe(true)
-    // 472 recettes publiées « or more » (minimum) ; 8 seulement sans mention (exactes), même quand les guides concordent
+    // 509 recettes publiées « or more » (minimum, dont les 37 de The Keepsake Sea, saisies comme minimum) ; 8 seulement sans mention (exactes), même quand les guides concordent
     const exact = catalog.recipes.filter((r) => r.energy.k === 'exact' || r.sell.k === 'exact')
     expect(exact.map((r) => r.id).sort()).toEqual(
       ['beauty-and-the-beets-napoleon', 'butter-chicken', 'fairy-boot-cake', 'garlic-chocolate-tart', 'grecian-baked-fish', 'lobster-roll', 'pixie-pizza', 'underworld-cake'].sort(),
     )
-    expect(catalog.recipes.filter((r) => r.energy.k === 'min' && r.sell.k === 'min')).toHaveLength(472)
+    expect(catalog.recipes.filter((r) => r.energy.k === 'min' && r.sell.k === 'min')).toHaveLength(509)
     // Une recette dont TOUS les guides concordent reste un minimum tant que la fiche du wiki dit « or more »
     const coffee = recipe('coffee')
     expect(coffee.sell.s).toBe('agree')
@@ -151,7 +172,7 @@ describe('catalogue : contrôles d’intégrité des 480 recettes', () => {
   it('doublons de nom français : les identifiants viennent de l’anglais', () => {
     const fries = catalog.recipes.filter((r) => r.fr === 'Frites')
     expect(fries.length).toBeGreaterThanOrEqual(1)
-    expect(new Set(catalog.recipes.map((r) => r.id)).size).toBe(480)
+    expect(new Set(catalog.recipes.map((r) => r.id)).size).toBe(517)
   })
 })
 
@@ -168,7 +189,7 @@ describe('suivi : connues, favorites, redécouverte', () => {
     expect(d.known.waffles).toBe(later.toISOString())
     // marquer deux fois ne change pas la date d'origine
     expect(applyRecipeOp(d, { type: 'set-known', id: 'waffles', known: true }, NOW).known.waffles).toBe(later.toISOString())
-    expect(summarizeRecipes(d)).toEqual({ known: 1, favorites: 1, total: 480 })
+    expect(summarizeRecipes(d)).toEqual({ known: 1, favorites: 1, total: 517 })
   })
 
   it('refuse une recette inconnue et nettoie les données invalides', () => {
@@ -198,12 +219,13 @@ describe('tris, filtres et recherches', () => {
     const d = { known: { waffles: 'x', coffee: 'x' }, favorites: { coffee: 'x' } }
     const run = (f: Partial<typeof DEFAULT_FILTERS>) => filterRecipes(catalog, d, { ...DEFAULT_FILTERS, ...f }, none)
     expect(run({ known: 'known' }).map((r) => r.id).sort()).toEqual(['coffee', 'waffles'])
-    expect(run({ known: 'unknown' })).toHaveLength(478)
+    expect(run({ known: 'unknown' })).toHaveLength(515)
     expect(run({ known: 'favorites' }).map((r) => r.id)).toEqual(['coffee'])
-    expect(run({ type: 'dessert' })).toHaveLength(81 + 41 + 22 + 10 + 4)
+    expect(run({ type: 'dessert' })).toHaveLength(81 + 41 + 22 + 10 + 4 + 15)
     expect(run({ origin: 'base' })).toHaveLength(219)
-    expect(run({ origin: 'dlc' })).toHaveLength(261)
+    expect(run({ origin: 'dlc' })).toHaveLength(298)
     expect(run({ origin: 'honeyglow' })).toHaveLength(12)
+    expect(run({ origin: 'keepsake' })).toHaveLength(37)
     expect(run({ stars: 5 }).every((r) => r.stars === 5)).toBe(true)
     expect(run({ type: 'entree', origin: 'storybook', stars: 5 }).every((r) => r.type === 'entree' && r.collection === 'storybook' && r.stars === 5)).toBe(true)
   })

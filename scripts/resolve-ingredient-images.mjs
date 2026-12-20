@@ -8,7 +8,7 @@
 // 1. demande au wiki (API MediaWiki, 20 titres par requête, une requête à la fois) l'image principale de la fiche
 //    de chaque ingrédient, avec sa vignette de 120 px ;
 // 2. vérifie chaque URL avec une requête HEAD (3 en parallèle au plus, pause entre les requêtes, arrêt sur « 429 ») ;
-// 3. n'écrit la table que si les 198 contrôles réussissent : fiche trouvée, nom du fichier = nom de l'ingrédient,
+// 3. n'écrit la table que si tous les contrôles réussissent : fiche trouvée, nom du fichier = nom de l'ingrédient,
 //    réponse HTTP 200 de type image/*, aucune image partagée par deux ingrédients.
 // Aucune image n'est téléchargée ni copiée dans le dépôt : seules les adresses sont enregistrées.
 import { readFileSync, writeFileSync } from 'node:fs'

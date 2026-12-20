@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { COLLECTIONS, isReleased, type Character } from '../data/characters'
+import { VillagerGuide } from './VillagerGuide'
 import { PROFESSIONS, type ProfessionId } from '../data/professions'
 import { toSquareThumbnail } from '../lib/image'
 import { sparkleAt } from '../lib/sparkle'
@@ -117,6 +118,7 @@ export function AssignSheet({ character, current, portrait, villager, unlocked, 
         </div>
         {!unlocked && <p className="text-xs text-plum-500">Débloque l’habitant pour suivre son amitié et tes demandes d’objets.</p>}
       </div>
+      <VillagerGuide id={character.id} />
 
       <p className="mt-5 mb-2 text-sm font-semibold text-plum-700">Son métier dans ta partie</p>
       <div className="grid grid-cols-2 gap-2">

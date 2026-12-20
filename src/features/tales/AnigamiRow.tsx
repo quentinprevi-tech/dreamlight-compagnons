@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import type { AnigamiType } from './data'
+import { WIKI_BASE } from '../../data/portraits'
+import { CATCH_COMMON, CATCH_TIPS, ZONE_FR, type AnigamiType } from './data'
 import type { DisplayName } from './display'
 import { MAX_COUNT, type TypeUsage } from './model'
 
@@ -12,6 +13,8 @@ interface Props {
   onSet: (count: number) => Promise<string | null>
   onRename: () => void
 }
+
+const thumb = (img: string) => `${WIKI_BASE}/images/thumb/${img}/120px-${img.split('/').pop()}`
 
 export function NameBadge({ name }: { name: DisplayName }) {
   if (name.kind === 'custom') return <span className="ml-1.5 text-xs text-plum-500" title="Nom personnalisé">✎</span>
@@ -42,6 +45,7 @@ export function AnigamiRow({ type, name, count, usage, onAdjust, onSet, onRename
   return (
     <li className={`rounded-3xl p-3 ${type.origin === 'quest' ? 'bg-indigo-50 ring-2 ring-indigo-300/70' : 'glass'}`} data-testid={`anigami-${type.id}`}>
       <div className="flex items-center gap-2">
+        <img src={thumb(type.img)} alt="" loading="lazy" className="size-10 shrink-0 object-contain" />
         <div className="min-w-0 flex-1">
           <button onClick={onRename} className="text-left" aria-label={`Renommer : ${name.text}`}>
             <span className="font-display text-base leading-tight font-semibold text-plum-900">
@@ -79,6 +83,29 @@ export function AnigamiRow({ type, name, count, usage, onAdjust, onSet, onRename
           +
         </button>
       </div>
+      <details className="mt-2 text-xs text-plum-700" data-testid={`anigami-info-${type.id}`}>
+        <summary className="cursor-pointer font-semibold text-plum-600">Où le trouver</summary>
+        <p className="mt-1">
+          <strong>{type.origin === 'quest' ? 'Objet de quête' : 'Capturable au filet royal'}</strong>
+          {' · '}
+          {type.locations.map((z, i) => (
+            <span key={z}>
+              {i > 0 && ', '}
+              {ZONE_FR[z] ? (
+                <>
+                  {ZONE_FR[z]} (<span lang="en">{z}</span>)
+                </>
+              ) : (
+                <span lang="en">{z}</span>
+              )}
+            </span>
+          ))}
+        </p>
+        {type.note && <p className="mt-1">{type.note}</p>}
+        {type.origin === 'catch' && <p className="mt-1">{CATCH_TIPS[type.family]}</p>}
+        {type.origin === 'catch' && <p className="mt-1 text-plum-500">{CATCH_COMMON}</p>}
+        <p className="mt-1 text-plum-500">Noms de zones en français d’après des guides, non vérifiés en jeu ; un nom resté en anglais est « À confirmer ». Lieu précis dans la zone : non documenté.</p>
+      </details>
       {error && (
         <p role="alert" className="mt-1 text-xs font-semibold text-rose-700">
           {error}

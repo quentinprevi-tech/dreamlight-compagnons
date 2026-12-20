@@ -6,7 +6,7 @@ import { isProfessionId, type ProfessionId } from '../data/professions'
  * `#/metier/<id>`, `#/personnages`, `#/numismagie`, `#/infos`.
  * `#/` ouvre désormais « Aujourd'hui » ; l'ancien accueil des métiers est `#/metiers`.
  * Collection : `#/collection` (accueil), `#/collection/animaux`, `#/collection/animaux/aujourdhui`,
- * `#/collection/puzzles`, `#/collection/recettes`.
+ * `#/collection/puzzles`, `#/collection/recettes`, `#/collection/souvenirs`, `#/collection/compagnons`.
  */
 export type Route =
   | { name: 'today' }
@@ -17,6 +17,10 @@ export type Route =
   | { name: 'tales' }
   /** Encyclopédie des recettes */
   | { name: 'recipes' }
+  /** Souvenirs (Memories) */
+  | { name: 'memories' }
+  /** Compagnons d'aventure (The Keepsake Sea) */
+  | { name: 'adventure' }
   /** Pets Tracker ; `today` : vue « À nourrir aujourd'hui » */
   | { name: 'critters'; view: 'all' | 'today' }
   | { name: 'profession'; id: ProfessionId }
@@ -39,6 +43,8 @@ export function parseHash(hash: string): Route {
     if (parts[1] === 'animaux') return { name: 'critters', view: parts[2] === 'aujourdhui' ? 'today' : 'all' }
     if (parts[1] === 'puzzles') return { name: 'tales' }
     if (parts[1] === 'recettes') return { name: 'recipes' }
+    if (parts[1] === 'souvenirs') return { name: 'memories' }
+    if (parts[1] === 'compagnons') return { name: 'adventure' }
     return { name: 'collection' }
   }
   return { name: 'today' }
@@ -64,6 +70,10 @@ export function hrefFor(route: Route): string {
       return '#/collection/puzzles'
     case 'recipes':
       return '#/collection/recettes'
+    case 'memories':
+      return '#/collection/souvenirs'
+    case 'adventure':
+      return '#/collection/compagnons'
     case 'critters':
       return route.view === 'today' ? '#/collection/animaux/aujourdhui' : '#/collection/animaux'
     default:

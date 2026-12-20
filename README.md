@@ -9,6 +9,7 @@ Petite PWA pour retrouver quel habitant de Disney Dreamlight Valley a quel méti
 
 - [`docs/ameliorations-ux-2026-11.md`](docs/ameliorations-ux-2026-11.md) : fermeture des fiches (croix, glissement, Échap) et images des ingrédients : fonctionnement, choix, tests, limites.
 - [`docs/suivi-habitants-animaux-2026-11.md`](docs/suivi-habitants-animaux-2026-11.md) : tri par amitié et filtre « < 10 » (habitants), tri par nom, capacité de collecte et niveau 1 à 5 (animaux) : choix, données, limites.
+- [`docs/guide-keepsake-2026-12.md`](docs/guide-keepsake-2026-12.md) : The Keepsake Sea et ʻOhana Holidays (animaux, recettes, souvenirs, compagnons d’aventure, anigamis, habitants) : sources, décisions, limites, feuille de route.
 - [`docs/etude-synchronisation-sauvegarde-ddv.md`](docs/etude-synchronisation-sauvegarde-ddv.md) : étude de faisabilité d’un import de la sauvegarde du jeu (aucune synchronisation cloud développée).
 
 ## Lancer
@@ -85,13 +86,13 @@ jamais été ouvert** avant la coupure (il est pré-caché à l’installation d
     passe). **Annuler** rend exactement ce qui avait été déduit aux compteurs ACTUELS (delta inverse, jamais une ancienne
     valeur) : les modifications manuelles faites entre-temps sont conservées. « Marquer terminé sans déduire » et
     « Remettre en cours » ne rendent jamais d'anigamis.
-- `src/features/recipes/` : encyclopédie des **480 recettes** (clé `recipes`, écran `#/collection/recettes`).
+- `src/features/recipes/` : encyclopédie des **517 recettes** (480 + 37 de The Keepsake Sea) (clé `recipes`, écran `#/collection/recettes`).
   - **Données générées** : `python scripts/build-recipes.py` lit `scripts/data/` (catalogue maître du wiki, extrait le
-    09/11/2026 ; Gamosaurus 453 entrées ; Gameblog 215 entrées) et produit `catalog.data.ts` (complet, chargé **à la
+    09/11/2026, puis les 37 recettes de The Keepsake Sea saisies le 20/12/2026 depuis leurs fiches ; Gamosaurus 453 entrées ; Gameblog 215 entrées) et produit `catalog.data.ts` (complet, chargé **à la
     demande** dans un fichier séparé, mis en cache hors ligne), `ids.ts` (identifiants seuls, dans le paquet principal)
-    et `scripts/data/recipes-report.md`. Le script échoue si un contrôle casse (480 recettes, identifiants uniques,
-    références valides, 1 à 5 places, répartition 219 / 117 / 96 / 36 / 12) et classe chaque entrée de chaque guide
-    sans perte : les totaux du rapport retombent exactement sur 453, 215 et 480 (vérifié par `report.test.ts`).
+    et `scripts/data/recipes-report.md`. Le script échoue si un contrôle casse (517 recettes, identifiants uniques,
+    références valides, 1 à 5 places, répartition 219 / 117 / 96 / 36 / 12 / 37) et classe chaque entrée de chaque guide
+    sans perte : les totaux du rapport retombent exactement sur 453, 215 et 517 (vérifié par `report.test.ts`).
     Ne pas modifier les fichiers générés à la main.
   - **Identifiants** issus des noms anglais, stables ; les noms français en double (ex. « Frites ») n'importent donc pas.
   - **Noms français** : trois statuts, jamais « officiel » : « relevé dans 2 guides », « relevé dans 1 guide »
@@ -104,18 +105,18 @@ jamais été ouvert** avant la coupure (il est pré-caché à l’installation d
     d'ingrédient polyvalent ou superflu : rien n'est inventé. Le groupe « Any Meat » n'est pas détaillé par le wiki :
     composition déduite (porc, volaille, gibier), marquée « À confirmer » dans les données (`confirmed: false`) et à l'écran.
   - **Énergie et prix de vente** : valeur du catalogue maître, avec deux informations indépendantes.
-    `k` : **minimum** (`min`) quand la fiche de la recette sur le wiki dit « or more » (472 recettes), **exact** seulement
+    `k` : **minimum** (`min`) quand la fiche de la recette sur le wiki dit « or more » (509 recettes ; les 37 de The Keepsake Sea y sont saisies par prudence, la qualité des ingrédients faisant monter les valeurs), **exact** seulement
     quand elle ne le dit pas (8 recettes) ; un minimum s'affiche toujours « à partir de X » (« dès X » en liste), même quand
     les guides concordent (Gameblog écrit aussi « ou plus » / « min. »). `s` : concordance avec les guides (`wiki-only`,
     `agree`, `differs`) ; un guide qui relève une autre valeur est signalé et la valeur du catalogue est conservée.
-    Les 480 fiches individuelles du wiki (`scripts/data/wiki-pages.txt`) sont comparées au tableau par le script de
+    Les 517 fiches individuelles du wiki (`scripts/data/wiki-pages.txt`) sont comparées au tableau par le script de
     génération (type, collection, prix, énergie : 0 écart au 10/11/2026).
   - **Limites des contrôles (à ne pas surestimer)** : les **ingrédients** n’ont été comparés aux fiches du wiki que sur
     **un échantillon de 30 recettes** (6 par extension, dont 3 avec choix et 3 sans ; 29 identiques, écart connu : Plain
-    Snow Cones, traité par une note). **Ce n’est pas une validation des ingrédients des 480 recettes** : les ~450 autres
+    Snow Cones, traité par une note). **Ce n’est pas une validation des ingrédients des 480 premières recettes** : les ~450 autres
     ne sont pas contrôlées individuellement, et l’appariement avec les guides utilise les ingrédients comme critère (il
     ne prouve donc rien sur eux). La liste des 30 recettes n’est pas conservée : ce contrôle n’est pas rejouable à
-    l’identique. Les 480 fiches ne couvrent que type, collection, prix, énergie et statut minimum / exact, et la fidélité
+    l’identique. Les 37 recettes de The Keepsake Sea n’ont aucun nom français (anglais « À confirmer »). Les fiches ne couvrent que type, collection, prix, énergie et statut minimum / exact, et la fidélité
     de `wiki-pages.txt` au wiki en ligne n’est pas rejouée. Rien n’a été vérifié en jeu. Les 8 valeurs « exactes »
     (Lobster Roll, Garlic Chocolate Tart, Butter Chicken, Grecian Baked Fish, Underworld Cake, Pixie Pizza, Beauty and the
     Beets Napoleon, Fairy Boot Cake) le sont **selon le wiki** : leur fiche ne dit pas « or more », ce qui est un indice
@@ -123,9 +124,21 @@ jamais été ouvert** avant la coupure (il est pré-caché à l’installation d
     `scripts/data/recipes-report.md`, section « Périmètre des contrôles ».
   - Suivi : « connue » (date, redécouverte = nouvelle date) et favorites, indépendantes ; écriture atomique, synchronisée
     entre onglets, section `recipes` des sauvegardes. « Recettes réalisables avec mes ingrédients » : version future.
+- `src/features/memories/` : **souvenirs** (clé `memories`, écran `#/collection/souvenirs`). Catalogue de 470 souvenirs généré par
+  `python -I scripts/build-memories.py` depuis `scripts/data/memories-wiki.psv` (relevé du wiki : empreinte SHA-256 contrôlée, chemins
+  d'images recalculés par MD5 et comparés). Quatre types : **activité** (fragments ; l'extension n'est jamais devinée), **emplacement fixe**
+  (un ramassage), **quête** et **événement**. Suivi : obtenu + fragments (10 par souvenir d'activité selon le wiki et GameRant ; TheGamer
+  en compte 5 : divergence signalée à l'écran). Lieux, quêtes et objets restent en anglais (aucune traduction officielle). The Keepsake
+  Sea : 6 souvenirs de quête relevés ; la liste n'est pas garantie complète.
+- `src/features/adventure/` : **compagnons d'aventure** de The Keepsake Sea (Dory, Polochon, Sébastien ; clé `adventureCompanions`, écran
+  `#/collection/compagnons`) : obtention, amitié de 1 à 5 (page « Companions » du wiki), récompenses dans l'ordre du wiki (niveaux non
+  précisés), édition requise (Polochon et Sébastien : Deluxe). Ce ne sont pas des animaux : aucun nourrissage ni niveau d'animal.
+- `src/data/keepsakeGuides.ts` + `src/components/VillagerGuide.tsx` : guide de déblocage des 5 habitants de The Keepsake Sea (quête de
+  déblocage, maison, compagnon, quêtes d'amitié, récompenses par niveau) dans la fiche de l'habitant.
+- `src/lib/useStoredFeature.ts` : hook générique chargement / écriture atomique / rechargement, utilisé par les souvenirs et les compagnons.
 - `src/features/collection/` : accueil de l'onglet Collection (`sections.ts` : une entrée par section).
 - Navigation : Aujourd’hui (`#/`) · Habitants (sélecteur Habitants `#/personnages` / Métiers `#/metiers` /
-  Numismagie `#/numismagie`) · Collection (`#/collection`, `#/collection/animaux`, `#/collection/puzzles`, `#/collection/recettes`) · Infos (`#/infos`). Les anciennes
+  Numismagie `#/numismagie`) · Collection (`#/collection`, `#/collection/animaux`, `#/collection/puzzles`, `#/collection/recettes`, `#/collection/souvenirs`, `#/collection/compagnons`) · Infos (`#/infos`). Les anciennes
   adresses restent valides.
 - `src/screens/` : Métiers, Métier, Habitants, Numismagie, Infos. `src/components/` : fiche du bas partagée (`BottomSheet`, rendue dans `document.body` pour iOS Safari), filtres (`FilterChips`), fiche d’attribution, sélecteur, avatar, confirmation de restauration.
 - PWA : `vite-plugin-pwa` (service worker Workbox, tout est mis en cache pour le hors ligne).

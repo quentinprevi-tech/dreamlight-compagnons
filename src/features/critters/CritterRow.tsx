@@ -1,6 +1,7 @@
 import { speciesName, type DisplayName } from './display'
 import { describeAvailability, type Availability } from './availability'
 import type { CritterVariant } from './data'
+import { foodOf } from './food'
 import { COMPANION_LEVEL_MAX } from './levels'
 import type { CritterProgress } from './model'
 import { feedingsLabel } from './thresholds'
@@ -48,6 +49,7 @@ export function CritterRow({ variant, progress, level, name, availability, fedTo
   const obtained = progress?.obtained === true
   const count = progress?.feedings ?? 0
   const species = speciesName(variant.species)
+  const favorite = foodOf(variant)?.favorite.map((f) => f.fr ?? f.en).join(', ')
 
   return (
     <li className={`glass rounded-3xl p-3 transition ${obtained ? 'opacity-70' : ''}`}>
@@ -83,6 +85,11 @@ export function CritterRow({ variant, progress, level, name, availability, fedTo
               <span className="text-xs font-semibold text-plum-700" aria-label={`Nourrissages comptés : ${feedingsLabel(count, variant.feedings)}`}>
                 🐾 {feedingsLabel(count, variant.feedings)}
               </span>
+            </span>
+          )}
+          {!obtained && favorite && (
+            <span className="mt-1 block truncate text-xs text-plum-600" data-testid="critter-favorite">
+              🍽️ {favorite}
             </span>
           )}
           {obtained && (

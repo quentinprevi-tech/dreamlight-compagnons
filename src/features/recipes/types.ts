@@ -2,14 +2,14 @@
  * Types du catalogue des recettes (généré par scripts/build-recipes.py, chargé à la demande).
  *
  * Choix de conception :
- * - catalogue maître = le wiki (480 recettes) ; les identifiants viennent des noms ANGLAIS et ne changent jamais ;
+ * - catalogue maître = le wiki (517 recettes) ; les identifiants viennent des noms ANGLAIS et ne changent jamais ;
  * - un nom français n'est jamais « officiel » : il indique dans combien de guides il a été relevé
  *   (cela ne prouve PAS deux vérifications indépendantes) ou, à défaut, reste l'anglais « À confirmer » ;
  * - les ingrédients sont dans un catalogue séparé ; les groupes « au choix » et leurs membres n'existent
  *   qu'à UN endroit (`GROUPS`), les recettes ne font que les référencer.
  */
 export type RecipeType = 'appetizer' | 'entree' | 'dessert'
-export type Collection = 'base' | 'eternity' | 'storybook' | 'wishblossom' | 'honeyglow'
+export type Collection = 'base' | 'eternity' | 'storybook' | 'wishblossom' | 'honeyglow' | 'keepsake'
 export type GroupId = 'fruit' | 'grain' | 'dairy-oil' | 'fish' | 'protein' | 'seafood' | 'spice' | 'sweet' | 'vegetable' | 'ice' | 'meat'
 
 /** Nombre de guides où le nom a été relevé (aucune garantie d'indépendance), ou aucun. */
